@@ -118,6 +118,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+@Composable
 fun HromiCheckboxRow(
     title: String,
     subtitle: String,
@@ -177,5 +178,3 @@ fun HromiCheckboxRow(
         }
     }
 }
-
-@Composable

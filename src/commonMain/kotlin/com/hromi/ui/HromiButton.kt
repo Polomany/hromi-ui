@@ -117,6 +117,7 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
+import kotlinx.coroutines.launch
 
 private val RELEASE_DIST_DP = 34.dp
 private val BASE_MAX_STRETCH_DP = 17.dp

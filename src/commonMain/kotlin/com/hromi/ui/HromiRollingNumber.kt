@@ -118,6 +118,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+@Composable
 fun HromiRollingNumber(
     value: Int,
     suffix: String = "",

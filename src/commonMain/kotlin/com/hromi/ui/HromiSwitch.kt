@@ -118,6 +118,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+@Composable
 fun HromiSwitchRow(
     title: String,
     subtitle: String,
@@ -184,5 +185,3 @@ fun HromiSwitch(
         )
     }
 }
-
-@Composable

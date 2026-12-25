@@ -118,6 +118,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+@Composable
 fun HromiProgressBar(progress: Float) {
     val animProgress by animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
