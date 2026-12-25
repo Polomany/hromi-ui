@@ -63,7 +63,7 @@ publishing {
 
 mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
-    signAllPublications()
+    if (System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey") != null) signAllPublications()
 
     coordinates(group.toString(), "hromi-ui", version.toString())
 
