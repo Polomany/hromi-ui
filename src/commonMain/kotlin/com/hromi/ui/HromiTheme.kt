@@ -157,27 +157,35 @@ internal fun Modifier.hromiHardShadow(
 /**
  * Проседание элементов у верхнего и нижнего краёв экрана при прокрутке.
  */
+private class HromiSinkCoords {
+    var topInRoot: Float = 0f
+    var itemHeight: Float = 0f
+}
+
 @Composable
 internal fun Modifier.hromiScrollSink(
     viewportHeightPx: Float,
     scrollState: ScrollState,
 ): Modifier {
-    var topInRoot by remember { mutableFloatStateOf(0f) }
-    var itemHeight by remember { mutableFloatStateOf(0f) }
+    val coords = remember { HromiSinkCoords() }
     val density = LocalDensity.current
+    val edgeMaxPx = remember(density) { with(density) { 110.dp.toPx() } }
+    val maxShiftPx = remember(density) { with(density) { 14.dp.toPx() } }
 
     return this
-        .onGloballyPositioned { coords ->
-            topInRoot = coords.positionInRoot().y
-            itemHeight = coords.size.height.toFloat()
+        .onGloballyPositioned { c ->
+            coords.topInRoot = c.positionInRoot().y
+            coords.itemHeight = c.size.height.toFloat()
         }
         .graphicsLayer {
-            // читаем value, чтобы layer обновлялся на скролле без рекомпозиции
+            // читаем value, чтобы обновлялся только GPU-слой без рекомпозиции
             @Suppress("UNUSED_EXPRESSION")
             scrollState.value
+            val itemHeight = coords.itemHeight
             if (viewportHeightPx <= 0f || itemHeight <= 0f) return@graphicsLayer
 
-            val edge = min(with(density) { 110.dp.toPx() }, viewportHeightPx * 0.16f)
+            val topInRoot = coords.topInRoot
+            val edge = min(edgeMaxPx, viewportHeightPx * 0.16f)
             val visBottom = viewportHeightPx - topInRoot
             val visTop = topInRoot + itemHeight
 
@@ -198,7 +206,7 @@ internal fun Modifier.hromiScrollSink(
                 val sc = 0.91f + 0.09f * e
                 scaleX = sc
                 scaleY = sc
-                translationY = dir * (1f - e) * with(density) { 14.dp.toPx() }
+                translationY = dir * (1f - e) * maxShiftPx
                 alpha = 0.40f + 0.60f * e
             } else {
                 scaleX = 1f

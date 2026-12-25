@@ -138,7 +138,6 @@ fun HromiNotificationStack(
                     item = item,
                     onDismiss = { controller.dismiss(item.id) },
                     onAction = {
-                        controller.dismiss(item.id)
                         onActionClick(item)
                     },
                 )
@@ -168,27 +167,53 @@ private fun HromiNotificationCard(
     val icoFg = if (icoBg == HromiColors.SurfaceDark) HromiColors.SurfaceWhite else HromiColors.InkDark
 
     var dragX by remember { mutableFloatStateOf(0f) }
+    var exiting by remember { mutableStateOf(false) }
+    var exitSwipeDir by remember { mutableFloatStateOf(0f) }
     val timer = remember { androidx.compose.animation.core.Animatable(1f) }
+    val appear = remember { androidx.compose.animation.core.Animatable(0f) }
 
     LaunchedEffect(item.id) {
-        timer.animateTo(0f, tween(item.durationMs.toInt(), easing = LinearEasing))
-        onDismiss()
+        appear.animateTo(1f, spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow))
+    }
+
+    LaunchedEffect(item.id, exiting) {
+        if (!exiting) {
+            timer.animateTo(0f, tween(item.durationMs.toInt(), easing = LinearEasing))
+            exitSwipeDir = 0f
+            exiting = true
+        } else {
+            appear.animateTo(0f, tween(220, easing = CubicBezierEasing(0.4f, 0f, 1f, 1f)))
+            onDismiss()
+        }
     }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
-                translationX = dragX
-                alpha = (1f - abs(dragX) / 260f).coerceIn(0.2f, 1f)
+                val p = appear.value
+                val swipeAlpha = (1f - abs(dragX) / 260f).coerceIn(0.2f, 1f)
+                val extraX = if (exiting && exitSwipeDir != 0f) exitSwipeDir * (1f - p) * 280f else 0f
+                val slideY = if (exitSwipeDir == 0f) (1f - p) * -42.dp.toPx() else 0f
+                translationX = dragX + extraX
+                translationY = slideY
+                val sc = 0.94f + 0.06f * p
+                scaleX = sc
+                scaleY = sc
+                alpha = (p * swipeAlpha).coerceIn(0f, 1f)
             }
             .pointerInput(item.id) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
-                        if (abs(dragX) > 120f) onDismiss() else dragX = 0f
+                        if (abs(dragX) > 120f) {
+                            exitSwipeDir = if (dragX >= 0f) 1f else -1f
+                            exiting = true
+                        } else {
+                            dragX = 0f
+                        }
                     },
                     onDragCancel = { dragX = 0f },
-                ) { _, delta -> dragX += delta }
+                ) { _, delta -> if (!exiting) dragX += delta }
             }
             .hromiHardShadow(shapeRadius = 16.dp, shadowHeight = 5.dp)
             .background(bg, RoundedCornerShape(16.dp))
@@ -226,7 +251,13 @@ private fun HromiNotificationCard(
                             .hromiHardShadow(shapeRadius = 999.dp, shadowHeight = 2.dp)
                             .background(icoBg, CircleShape)
                             .border(1.dp, HromiColors.Outline, CircleShape)
-                            .clickable(onClick = onAction)
+                            .clickable {
+                                if (!exiting) {
+                                    onAction()
+                                    exitSwipeDir = 0f
+                                    exiting = true
+                                }
+                            }
                             .padding(horizontal = 11.dp, vertical = 4.dp),
                     ) {
                         HromiText(item.actionLabel, color = icoFg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -234,7 +265,12 @@ private fun HromiNotificationCard(
                 }
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(24.dp).clickable(onClick = onDismiss),
+                    modifier = Modifier.size(24.dp).clickable {
+                        if (!exiting) {
+                            exitSwipeDir = 0f
+                            exiting = true
+                        }
+                    },
                 ) {
                     Canvas(modifier = Modifier.size(11.dp)) { HromiIcons.close(this, fg.copy(alpha = 0.65f)) }
                 }
