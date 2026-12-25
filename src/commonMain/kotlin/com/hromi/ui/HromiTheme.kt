@@ -207,12 +207,10 @@ internal fun Modifier.hromiScrollSink(
                 scaleX = sc
                 scaleY = sc
                 translationY = dir * (1f - e) * maxShiftPx
-                alpha = 0.40f + 0.60f * e
             } else {
                 scaleX = 1f
                 scaleY = 1f
                 translationY = 0f
-                alpha = 1f
             }
         }
 }

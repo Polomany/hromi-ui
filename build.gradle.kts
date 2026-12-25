@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.polomany"
-version = "1.0.4"
+version = "1.0.5"
 
 kotlin {
     jvm("desktop") {
@@ -45,6 +45,19 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/Polomany/hromi-ui")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
     }
 }
 

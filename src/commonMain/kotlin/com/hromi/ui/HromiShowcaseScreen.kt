@@ -52,7 +52,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -123,7 +125,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HromiShowcaseScreen() {
-    val scrollState = rememberScrollState()
+    val listState = rememberLazyListState()
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
@@ -194,27 +196,22 @@ fun HromiShowcaseScreen() {
         }
     }
 
-    var viewportHeightPx by remember { mutableFloatStateOf(0f) }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(HromiColors.PageBg)
-            .onGloballyPositioned { viewportHeightPx = it.size.height.toFloat() }
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-                .padding(horizontal = 16.dp, vertical = 28.dp),
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // ——— Шапка ———
+            item(key = "sec_0") { // Шапка
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .hromiScrollSink(viewportHeightPx, scrollState)
                     .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -251,11 +248,11 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 1. Кнопки ———
+            }
+            item(key = "sec_1") { // 1. Кнопки
             HromiSection("Кнопки") {
                 val stretchScale = stretchPct / 100f
                 HromiButtonRow(
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                     items = listOf(
                         HromiButtonSpec("Старт", HromiButtonStyle.Dark),
                         HromiButtonSpec("Файл", HromiButtonStyle.White),
@@ -269,7 +266,6 @@ fun HromiShowcaseScreen() {
                     },
                 )
                 HromiButtonRow(
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                     items = listOf(
                         HromiButtonSpec("Назад", HromiButtonStyle.Light),
                         HromiButtonSpec("Далее", HromiButtonStyle.Mid),
@@ -282,7 +278,6 @@ fun HromiShowcaseScreen() {
                     },
                 )
                 HromiButtonRow(
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                     items = listOf(
                         HromiButtonSpec("Подписать APK", HromiButtonStyle.White),
                     ),
@@ -295,9 +290,10 @@ fun HromiShowcaseScreen() {
                 )
             }
 
-            // ——— 2. Переключатели ———
+            }
+            item(key = "sec_2") { // 2. Переключатели
             HromiSection("Переключатели") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiSwitchRow(
                         title = "Автосохранение",
                         subtitle = "Сохранять проект перед сборкой",
@@ -330,9 +326,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 3. Чекбоксы ———
+            }
+            item(key = "sec_3") { // 3. Чекбоксы
             HromiSection("Чекбоксы") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiCheckboxRow(
                         title = "Проверить хеш SHA-256",
                         subtitle = "Перед упаковкой финального файла",
@@ -365,9 +362,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 4. Радио-кнопки ———
+            }
+            item(key = "sec_4") { // 4. Радио-кнопки
             HromiSection("Радио-кнопки") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiRadioRow(
                         title = "Release",
                         subtitle = "Оптимизированная финальная сборка",
@@ -391,9 +389,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 5. Ползунки ———
+            }
+            item(key = "sec_5") { // 5. Ползунки
             HromiSection("Ползунки") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiSliderBlock(
                         title = "Сила растяжения кнопок",
                         value = stretchPct,
@@ -412,9 +411,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 6. Чипы и ввод ———
+            }
+            item(key = "sec_6") { // 6. Чипы и ввод
             HromiSection("Чипы и ввод") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -442,9 +442,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 7. Табы ———
+            }
+            item(key = "sec_7") { // 7. Табы
             HromiSection("Табы") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     val tabs = listOf("Обзор", "Ключ", "Лог")
                     HromiTabs(
                         tabs = tabs,
@@ -485,9 +486,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 8. Прогресс-бар ———
+            }
+            item(key = "sec_8") { // 8. Прогресс-бар
             HromiSection("Прогресс-бар") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -532,9 +534,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 9. Загрузка ———
+            }
+            item(key = "sec_9") { // 9. Загрузка
             HromiSection("Загрузка") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -572,20 +575,21 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 10. Top App Bar ———
+            }
+            item(key = "sec_10") { // 10. Top App Bar
             HromiSection("Top App Bar") {
                 HromiTopAppBar(
                     title = "Hromi Studio",
                     subtitle = "v2.4 · Проект открыт",
                     notificationCount = notifCtrl.history.size,
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                     onBackClick = { pulse(); showToast("Назад") },
                     onBellClick = { pulse(); showToast("Уведомлений: ${notifCtrl.history.size}") },
                     onMoreClick = { pulse(); showToast("Меню открыто") },
                 )
             }
 
-            // ——— 11. Cards ———
+            }
+            item(key = "sec_11") { // 11. Cards
             HromiSection("Cards") {
                 HromiCard(
                     title = "Обычная карточка",
@@ -593,7 +597,6 @@ fun HromiShowcaseScreen() {
                     footerLeft = "APK · 18.4 МБ",
                     footerRight = "Готово",
                     variant = HromiCardVariant.Elevated,
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                 )
                 HromiCard(
                     title = "Акцентная карточка",
@@ -601,19 +604,18 @@ fun HromiShowcaseScreen() {
                     footerLeft = "Ключ V2 + V3",
                     footerRight = "Активен",
                     variant = HromiCardVariant.Accent,
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                 )
                 HromiCard(
                     title = "Контурная карточка",
                     description = "Лёгкий вариант без тени — для заметок и второстепенных блоков.",
                     variant = HromiCardVariant.Outlined,
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                 )
             }
 
-            // ——— 12. Icon Buttons & Badge ———
+            }
+            item(key = "sec_12") { // 12. Icon Buttons & Badge
             HromiSection("Icon Buttons и Badge") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         HromiIconButton(onClick = { pulse(); showToast("Скачивание начато") }) {
                             HromiIcons.download(this, it)
@@ -641,9 +643,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 13. Segmented Buttons ———
+            }
+            item(key = "sec_13") { // 13. Segmented Buttons
             HromiSection("Segmented Buttons") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     val segLabels = listOf("День", "Неделя", "Месяц")
                     val segCounts = listOf("14 сборок", "86 сборок", "312 сборок")
                     HromiSegmentedButtons(
@@ -655,9 +658,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 14. Snackbar & Tooltip ———
+            }
+            item(key = "sec_14") { // 14. Snackbar & Tooltip
             HromiSection("Snackbar и Tooltip") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         HromiActionButton(
                             text = "Показать Snackbar",
@@ -684,9 +688,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 15. Date Picker ———
+            }
+            item(key = "sec_15") { // 15. Date Picker
             HromiSection("Date Picker") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiDatePicker(
                         year = calYear,
                         month = calMonth,
@@ -697,9 +702,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 16. Time Picker ———
+            }
+            item(key = "sec_16") { // 16. Time Picker
             HromiSection("Time Picker") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiTimePicker(
                         hour = tpHour,
                         minute = tpMin,
@@ -709,9 +715,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 17. Search Bar & List Items ———
+            }
+            item(key = "sec_17") { // 17. Search Bar & List Items
             HromiSection("Search Bar и List Items") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     HromiSearchBar(
                         query = searchQuery,
                         placeholder = "Поиск файлов и ключей…",
@@ -748,9 +755,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 18. Divider ———
+            }
+            item(key = "sec_18") { // 18. Divider
             HromiSection("Divider") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         HromiDivider()
                         HromiDashedDivider()
@@ -759,27 +767,27 @@ fun HromiShowcaseScreen() {
                 }
             }
 
-            // ——— 19. Expansion Panel ———
+            }
+            item(key = "sec_19") { // 19. Expansion Panel
             HromiSection("Expansion Panel") {
                 HromiExpansionPanel(
                     title = "Что такое Hromi?",
                     body = "Минималистичная тёмная дизайн-система с жёсткими тенями, пружинной физикой и поддержкой мультитача.",
                     expanded = exp1,
                     onToggle = { exp1 = !exp1; pulse() },
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                 )
                 HromiExpansionPanel(
                     title = "Можно ли перенести в Android Studio?",
                     body = "Да, весь набор компонентов написан на чистом Compose Multiplatform (Android, Desktop, iOS и Wasm).",
                     expanded = exp2,
                     onToggle = { exp2 = !exp2; pulse() },
-                    modifier = Modifier.hromiScrollSink(viewportHeightPx, scrollState),
                 )
             }
 
-            // ——— 20. Уведомления ———
+            }
+            item(key = "sec_20") { // 20. Уведомления
             HromiSection("Уведомления") {
-                HromiPanel(Modifier.hromiScrollSink(viewportHeightPx, scrollState)) {
+                HromiPanel() {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -838,7 +846,10 @@ fun HromiShowcaseScreen() {
                 }
             }
 
+            }
+            item(key = "footer") {
             Spacer(Modifier.height(84.dp))
+            }
         }
 
         // ——— Верхний стек уведомлений ———
