@@ -1,25 +1,50 @@
 import com.vanniktech.maven.publish.SonatypeHost
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform") version "2.1.0"
-    kotlin("plugin.compose") version "2.1.0"
+    id("com.android.library") version "8.7.2"
     id("org.jetbrains.compose") version "1.7.3"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
     id("com.vanniktech.maven.publish") version "0.30.0"
 }
 
 group = "io.github.polomany"
-version = "1.0.1"
+version = "1.0.2"
 
 kotlin {
-    jvm("desktop")
-    sourceSets {
-        val commonMain by getting {
-            dependencies {
-                implementation(compose.runtime)
-                implementation(compose.foundation)
-                implementation(compose.ui)
-            }
+    jvm("desktop") {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
         }
+    }
+    androidTarget {
+        publishLibraryVariants("release")
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.ui)
+        }
+    }
+}
+
+android {
+    namespace = "io.github.polomany.hromi.ui"
+    compileSdk = 35
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
@@ -27,11 +52,12 @@ mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
     signAllPublications()
 
-    coordinates("io.github.polomany", "hromi-ui", version.toString())
+    coordinates(group.toString(), "hromi-ui", version.toString())
 
     pom {
-        name.set("Hromi UI Kit")
-        description.set("Minimalist dark monochrome tactile UI kit for Compose Multiplatform (no Material 3).")
+        name.set("Hromi UI")
+        description.set("Minimalist dark monochrome tactile UI kit for Compose Multiplatform")
+        inceptionYear.set("2026")
         url.set("https://github.com/Polomany/hromi-ui")
         licenses {
             license {
@@ -41,9 +67,9 @@ mavenPublishing {
         }
         developers {
             developer {
-                id.set("Polomany")
+                id.set("polomany")
                 name.set("Polomany")
-                email.set("telivizor818@gmail.com")
+                url.set("https://github.com/Polomany")
             }
         }
         scm {
