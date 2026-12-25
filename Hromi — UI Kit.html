@@ -1507,6 +1507,399 @@ body{padding-bottom:96px}
   opacity:1;
   transform:translate(-50%,0);
 }
+
+/* ——— Верхние табы навигации ——— */
+.top-tabs-wrap{
+  position:sticky;
+  top:0;
+  z-index:15;
+  margin:0 -4px;
+  padding:8px 4px 10px;
+  background:linear-gradient(to bottom, var(--bg-page) 78%, rgba(25,26,28,0));
+}
+.top-tabs{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px;
+  box-shadow:0 3px 0 var(--line);
+}
+.top-tabs::-webkit-scrollbar{display:none}
+.top-tab{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink-muted);
+  font:700 13px/1 system-ui,-apple-system,sans-serif;
+  padding:8px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .16s ease,color .16s ease,transform .12s cubic-bezier(.34,1.56,.64,1),border-color .16s ease,box-shadow .16s ease;
+}
+.top-tab:active{transform:scale(.94)}
+.top-tab:hover{color:var(--ink-light)}
+.top-tab.active{
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border-color:var(--line);
+  box-shadow:0 2px 0 var(--line);
+}
+.top-tab .tab-cnt{
+  font-size:10px;
+  font-weight:800;
+  padding:2px 5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  color:var(--ink-muted);
+}
+.top-tab.active .tab-cnt{
+  background:rgba(20,20,22,.12);
+  color:var(--ink-dark);
+}
+section.tab-hidden{display:none !important}
+.sec-head-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px;
+}
+.sec-head-row h2{padding:0}
+.new-pill{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--surface-mid);
+  color:var(--ink-light);
+  border:1px solid var(--line);
+}
+
+/* ——— Общие кнопки для новых секций ——— */
+.h-btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.h-btn{
+  border:1px solid var(--line);
+  background:var(--surface-dark);
+  color:var(--ink-light);
+  font:700 13px/1 system-ui,-apple-system,sans-serif;
+  padding:10px 14px;
+  border-radius:12px;
+  box-shadow:0 3px 0 var(--line);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,background .15s ease;
+}
+.h-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.h-btn.light{background:var(--surface-light);color:var(--ink-dark)}
+.h-btn.white{background:var(--surface-white);color:var(--ink-dark)}
+.h-btn.mid{background:var(--surface-mid);color:var(--ink-light)}
+.h-btn.ghost{background:transparent;border-color:rgba(255,255,255,.12);box-shadow:none}
+.h-btn.ghost:active{transform:scale(.96);box-shadow:none}
+.h-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+
+/* ——— Dialog & Bottom Sheet ——— */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.62);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:60;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(360px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 6px 0 var(--line);
+  transform:translateY(14px) scale(.95);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.modal-backdrop.open .modal-card{transform:translateY(0) scale(1)}
+.modal-title{font-size:17px;font-weight:700;color:var(--ink-light);margin:0}
+.modal-desc{font-size:13px;font-weight:500;color:var(--ink-muted);margin:0;line-height:1.45}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+
+.sheet-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.62);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:60;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.sheet-backdrop.open{opacity:1;pointer-events:auto}
+.sheet-card{
+  width:min(440px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-bottom:0;
+  border-radius:24px 24px 0 0;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 24px rgba(0,0,0,.45);
+  transform:translateY(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.sheet-backdrop.open .sheet-card{transform:translateY(0)}
+.sheet-handle{
+  width:40px;height:4px;border-radius:999px;background:var(--surface-mid);margin:0 auto 4px;
+}
+.sheet-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 12px;border-radius:14px;background:var(--surface-dark);
+  border:1px solid var(--line);box-shadow:0 2px 0 var(--line);
+  color:var(--ink-light);font:600 14px/1.2 system-ui,-apple-system,sans-serif;
+  cursor:pointer;text-align:left;width:100%;
+  transition:transform .12s ease,background .15s ease;
+}
+.sheet-opt:active{transform:translateY(1px)}
+.sheet-opt.selected{background:var(--surface-light);color:var(--ink-dark)}
+
+/* ——— Dropdown & Context Menu ——— */
+.dd-row{display:flex;gap:10px;align-items:flex-start;position:relative;flex-wrap:wrap}
+.dd-wrap{position:relative;flex:1 1 200px}
+.dd-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--surface-dark);border:1px solid var(--line);border-radius:14px;
+  padding:11px 12px;color:var(--ink-light);font:600 14px/1.2 system-ui,-apple-system,sans-serif;
+  box-shadow:0 3px 0 var(--line);cursor:pointer;
+}
+.dd-trigger svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .18s ease}
+.dd-wrap.open .dd-trigger svg{transform:rotate(180deg)}
+.dd-menu{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;
+  box-shadow:0 5px 0 var(--line);display:none;flex-direction:column;gap:4px;
+}
+.dd-wrap.open .dd-menu{display:flex}
+.dd-item{
+  border:0;background:transparent;color:var(--ink-light);text-align:left;
+  font:600 13px/1.2 system-ui,-apple-system,sans-serif;padding:9px 10px;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+}
+.dd-item:hover{background:var(--surface-dark)}
+.dd-item.selected{background:var(--surface-light);color:var(--ink-dark)}
+.ctx-wrap{position:relative}
+.ctx-menu{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:25;min-width:170px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;
+  box-shadow:0 5px 0 var(--line);display:none;flex-direction:column;gap:4px;
+}
+.ctx-wrap.open .ctx-menu{display:flex}
+
+/* ——— Bottom Nav Bar & Drawer Preview ——— */
+.nav-sim{
+  position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);
+  background:var(--bg-page);box-shadow:inset 0 2px 6px rgba(0,0,0,.4);
+  display:flex;flex-direction:column;min-height:190px;
+}
+.nav-sim-top{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--surface-dark);
+}
+.nav-sim-body{
+  flex:1;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+}
+.nav-sim-title{font-size:15px;font-weight:700;color:var(--ink-light)}
+.nav-sim-sub{font-size:12px;font-weight:500;color:var(--ink-muted)}
+.bottom-nav{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;
+  background:var(--surface);border-top:1px solid var(--line);
+}
+.bnav-item{
+  border:1px solid transparent;background:transparent;color:var(--ink-muted);
+  border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font:700 10px/1 system-ui,-apple-system,sans-serif;cursor:pointer;position:relative;
+  transition:background .15s ease,color .15s ease,transform .12s ease;
+}
+.bnav-item:active{transform:scale(.94)}
+.bnav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav-item.active{
+  background:var(--surface-light);color:var(--ink-dark);border-color:var(--line);box-shadow:0 2px 0 var(--line);
+}
+.bnav-dot{
+  position:absolute;top:5px;right:calc(50% - 14px);
+  width:7px;height:7px;border-radius:50%;background:var(--surface-white);border:1px solid var(--line);
+}
+.mini-drawer-bg{
+  position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transition:opacity .2s ease;z-index:5;
+}
+.nav-sim.drawer-open .mini-drawer-bg{opacity:1;pointer-events:auto}
+.mini-drawer{
+  position:absolute;top:0;bottom:0;left:0;width:205px;background:var(--surface);
+  border-right:1px solid var(--line);box-shadow:4px 0 0 var(--line);
+  padding:12px;display:flex;flex-direction:column;gap:6px;
+  transform:translateX(-105%);transition:transform .25s cubic-bezier(.22,1,.36,1);z-index:6;
+}
+.nav-sim.drawer-open .mini-drawer{transform:translateX(0)}
+.drawer-item{
+  border:0;background:transparent;color:var(--ink-light);text-align:left;
+  padding:9px 10px;border-radius:10px;font:600 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;
+}
+.drawer-item.active{background:var(--surface-white);color:var(--ink-dark)}
+
+/* ——— Avatars & Skeleton ——— */
+.avatar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.avatar-group{display:flex;align-items:center}
+.avatar{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);display:inline-flex;align-items:center;justify-content:center;
+  font:800 13px/1 system-ui,-apple-system,sans-serif;position:relative;flex-shrink:0;
+}
+.avatar.sm{width:30px;height:30px;font-size:11px}
+.avatar.lg{width:48px;height:48px;font-size:16px}
+.avatar.sq{border-radius:12px}
+.avatar-group .avatar:not(:first-child){margin-left:-10px}
+.avatar-status{
+  position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--surface-white);
+}
+.avatar-status.off{background:var(--surface-mid)}
+@keyframes h-shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+.skel{
+  border-radius:8px;
+  background:linear-gradient(90deg,var(--surface-dark) 25%,var(--surface-mid) 50%,var(--surface-dark) 75%);
+  background-size:200% 100%;
+  animation:h-shimmer 1.5s linear infinite;
+  border:1px solid rgba(0,0,0,.35);
+}
+.skel-card{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+  background:var(--bg-page);border:1px solid var(--line);
+}
+
+/* ——— Stepper, Rating & Pagination ——— */
+.stepper{
+  display:inline-flex;align-items:center;background:var(--bg-page);
+  border:1px solid var(--line);border-radius:14px;padding:4px;gap:6px;box-shadow:0 2px 0 var(--line);
+}
+.stepper button{
+  width:32px;height:32px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface-dark);color:var(--ink-light);font:800 18px/1 system-ui,-apple-system,sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 0 var(--line);
+}
+.stepper button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.stepper-val{min-width:28px;text-align:center;font:800 15px/1 system-ui,-apple-system,sans-serif;color:var(--ink-light)}
+.stars{display:inline-flex;gap:4px;align-items:center}
+.star-btn{
+  border:0;background:none;padding:2px;cursor:pointer;color:var(--surface-mid);
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),color .12s ease;
+}
+.star-btn svg{width:24px;height:24px;fill:currentColor;stroke:var(--line);stroke-width:1.4}
+.star-btn.on{color:var(--surface-white)}
+.star-btn:active{transform:scale(1.2)}
+.pagination{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pg-btn{
+  min-width:34px;height:34px;padding:0 8px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface-dark);color:var(--ink-light);font:700 13px/1 system-ui,-apple-system,sans-serif;
+  cursor:pointer;box-shadow:0 2px 0 var(--line);
+}
+.pg-btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.pg-btn.active{background:var(--surface-white);color:var(--ink-dark)}
+.pg-btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+
+/* ——— Breadcrumbs & Steps ——— */
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px}
+.crumb{
+  border:0;background:none;color:var(--ink-muted);font:600 13px/1.2 system-ui,-apple-system,sans-serif;
+  cursor:pointer;padding:3px 6px;border-radius:8px;
+}
+.crumb:hover{background:var(--surface-dark);color:var(--ink-light)}
+.crumb.active{color:var(--ink-light);background:var(--surface-dark);border:1px solid var(--line)}
+.crumb-sep{color:var(--ink-muted);opacity:.5;font-size:12px}
+.steps-row{display:flex;align-items:center;gap:6px}
+.step-node{
+  flex:1;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;
+  background:var(--bg-page);border:1px solid var(--line);cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.step-dot{
+  width:22px;height:22px;border-radius:50%;background:var(--surface-dark);color:var(--ink-muted);
+  border:1px solid var(--line);font:800 11px/1 system-ui,-apple-system,sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step-lbl{font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-node.active{background:var(--surface-white);box-shadow:0 2px 0 var(--line)}
+.step-node.active .step-dot{background:var(--ink-dark);color:var(--surface-white)}
+.step-node.active .step-lbl{color:var(--ink-dark)}
+.step-node.done{background:var(--surface-mid)}
+.step-node.done .step-dot{background:var(--surface-light);color:var(--ink-dark)}
+.step-node.done .step-lbl{color:var(--ink-light)}
+
+/* ——— Empty State & Extended FAB ——— */
+.empty-box{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  padding:20px 14px;border-radius:16px;background:var(--bg-page);border:1px dashed var(--surface-mid);
+}
+.ext-fab{
+  display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;
+  border-radius:16px;background:var(--surface-white);color:var(--ink-dark);
+  border:1px solid var(--line);box-shadow:0 4px 0 var(--line);
+  font:800 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,padding .2s ease;
+}
+.ext-fab:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.ext-fab.compact{padding:0 13px;border-radius:14px}
+.ext-fab.compact .ext-fab-lbl{display:none}
+.ext-fab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4}
+
+/* ——— Палитра и Токены ——— */
+.swatch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.swatch-btn{
+  display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;
+  background:var(--bg-page);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);
+  cursor:pointer;text-align:left;transition:transform .12s ease;
+}
+.swatch-btn:active{transform:translateY(1px)}
+.swatch-chip{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);flex-shrink:0;
+}
+.swatch-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.swatch-name{font-size:12px;font-weight:700;color:var(--ink-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swatch-hex{font-size:11px;font-weight:600;color:var(--ink-muted);font-family:ui-monospace,SFMono-Regular,monospace}
+.type-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);
+}
+.type-row:last-child{border-bottom:0}
+.type-meta{font-size:11px;color:var(--ink-muted);font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -1517,7 +1910,18 @@ body{padding-bottom:96px}
     <span class="badge" id="state-badge">UI Kit · 100%</span>
   </header>
 
-  <section>
+  <nav class="top-tabs-wrap" aria-label="Категории компонентов">
+    <div class="top-tabs" id="top-tabs" role="tablist">
+      <button type="button" class="top-tab active" role="tab" aria-selected="true" data-filter="all">Все <span class="tab-cnt" id="cnt-all">28</span></button>
+      <button type="button" class="top-tab" role="tab" aria-selected="false" data-filter="input">Ввод <span class="tab-cnt" id="cnt-input">8</span></button>
+      <button type="button" class="top-tab" role="tab" aria-selected="false" data-filter="nav">Навигация <span class="tab-cnt" id="cnt-nav">5</span></button>
+      <button type="button" class="top-tab" role="tab" aria-selected="false" data-filter="data">Данные <span class="tab-cnt" id="cnt-data">8</span></button>
+      <button type="button" class="top-tab" role="tab" aria-selected="false" data-filter="feedback">Фидбек <span class="tab-cnt" id="cnt-feedback">7</span></button>
+      <button type="button" class="top-tab" role="tab" aria-selected="false" data-filter="new">Новые <span class="tab-cnt" id="cnt-new">8</span></button>
+    </div>
+  </nav>
+
+  <section data-cat="input">
     <h2>Кнопки</h2>
     <div class="row">
       <button class="tactile k" data-label="Старт"><b><i></i></b><span>Старт</span></button>
@@ -1533,7 +1937,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="input">
     <h2>Переключатели</h2>
     <div class="panel">
       <div class="ctrl-row" data-switch-row>
@@ -1560,7 +1964,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="input">
     <h2>Чекбоксы</h2>
     <div class="panel">
       <label class="ctrl-row">
@@ -1590,7 +1994,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="input">
     <h2>Радио-кнопки</h2>
     <div class="panel" role="radiogroup" aria-label="Режим сборки">
       <label class="ctrl-row">
@@ -1620,7 +2024,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="input">
     <h2>Ползунки</h2>
     <div class="panel">
       <div class="slider-block">
@@ -1646,7 +2050,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="input">
     <h2>Чипы и ввод</h2>
     <div class="panel">
       <div class="chips" role="group" aria-label="Архитектура APK">
@@ -1660,7 +2064,7 @@ body{padding-bottom:96px}
       </div>
     </div>
   </section>
-  <section>
+  <section data-cat="nav">
     <h2>Табы</h2>
     <div class="panel">
       <div class="tabs" role="tablist" aria-label="Разделы сборки">
@@ -1685,7 +2089,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="feedback">
     <h2>Прогресс-бар</h2>
     <div class="panel">
       <div class="prog-block">
@@ -1712,7 +2116,7 @@ body{padding-bottom:96px}
       </div>
     </div>
   </section>
-  <section>
+  <section data-cat="feedback">
     <h2>Загрузка</h2>
     <div class="panel">
       <div class="load-grid">
@@ -1753,7 +2157,7 @@ body{padding-bottom:96px}
       </button>
     </div>
   </section>
-  <section>
+  <section data-cat="nav">
     <h2>Top App Bar</h2>
     <div class="appbar sink-item" role="banner">
       <button type="button" class="icon-btn" aria-label="Назад" data-icon-toast="Назад">
@@ -1773,7 +2177,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Cards</h2>
     <div class="cards-stack">
       <div class="hcard elevated sink-item">
@@ -1793,7 +2197,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="feedback">
     <h2>Icon Buttons и Badge</h2>
     <div class="panel">
       <div class="icon-row">
@@ -1818,7 +2222,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="nav">
     <h2>Segmented Buttons</h2>
     <div class="panel">
       <div class="seg" role="group" aria-label="Период статистики">
@@ -1831,7 +2235,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="feedback">
     <h2>Snackbar и Tooltip</h2>
     <div class="panel">
       <div class="tip-row">
@@ -1850,7 +2254,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Date Picker</h2>
     <div class="panel">
       <div class="cal-head">
@@ -1873,7 +2277,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Time Picker</h2>
     <div class="panel">
       <div class="time-picker">
@@ -1900,7 +2304,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Search Bar и List Items</h2>
     <div class="panel">
       <div class="search-bar">
@@ -1929,7 +2333,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Divider</h2>
     <div class="panel">
       <div class="div-stack">
@@ -1940,7 +2344,7 @@ body{padding-bottom:96px}
     </div>
   </section>
 
-  <section>
+  <section data-cat="data">
     <h2>Expansion Panel</h2>
     <div class="cards-stack">
       <div class="exp-item open sink-item">
@@ -1959,7 +2363,7 @@ body{padding-bottom:96px}
       </div>
     </div>
   </section>
-  <section id="sec-notifs">
+  <section id="sec-notifs" data-cat="feedback">
     <h2>Уведомления</h2>
     <div class="panel">
       <div class="notif-triggers">
@@ -1978,6 +2382,263 @@ body{padding-bottom:96px}
       </div>
     </div>
   </section>
+
+  <section data-cat="feedback" data-new="1">
+    <div class="sec-head-row">
+      <h2>Диалоги и Bottom Sheet</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="h-btn-row">
+        <button type="button" class="h-btn white" id="btn-open-dialog">Alert Dialog</button>
+        <button type="button" class="h-btn light" id="btn-open-sheet">Bottom Sheet</button>
+        <button type="button" class="h-btn mid" id="btn-open-confirm">Удалить файл</button>
+      </div>
+      <div style="font-size:12px;color:var(--ink-muted)" id="modal-last-state">Нажми кнопку, чтобы открыть окно или нижнюю шторку</div>
+    </div>
+  </section>
+
+  <section data-cat="input" data-new="1">
+    <div class="sec-head-row">
+      <h2>Dropdown и Контекстное меню</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="dd-row">
+        <div class="dd-wrap" id="h-select">
+          <button type="button" class="dd-trigger" id="h-select-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="h-select-lbl">Репозиторий: GitHub Packages</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dd-menu" role="listbox" id="h-select-menu">
+            <button type="button" class="dd-item selected" data-val="GitHub Packages">GitHub Packages <span>✓</span></button>
+            <button type="button" class="dd-item" data-val="Maven Central">Maven Central</button>
+            <button type="button" class="dd-item" data-val="Local .m2 Cache">Local .m2 Cache</button>
+            <button type="button" class="dd-item" data-val="Offline Bundle">Offline Bundle</button>
+          </div>
+        </div>
+        <div class="ctx-wrap" id="h-ctx">
+          <button type="button" class="h-btn" id="h-ctx-btn" aria-label="Меню действий">⋮</button>
+          <div class="ctx-menu" id="h-ctx-menu">
+            <button type="button" class="dd-item" data-ctx="Собрать APK">Собрать APK</button>
+            <button type="button" class="dd-item" data-ctx="Очистить кеш">Очистить кеш</button>
+            <button type="button" class="dd-item" data-ctx="Открыть лог">Открыть лог</button>
+            <button type="button" class="dd-item" data-ctx="Экспорт ZIP">Экспорт ZIP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="nav" data-new="1">
+    <div class="sec-head-row">
+      <h2>Bottom Nav и Drawer</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="nav-sim" id="nav-sim">
+        <div class="mini-drawer-bg" id="drawer-bg"></div>
+        <aside class="mini-drawer" aria-label="Навигация">
+          <div style="font-size:15px;font-weight:800;padding:4px 8px 8px;color:var(--ink-light);border-bottom:1px solid var(--line);margin-bottom:4px">Hromi Studio</div>
+          <button type="button" class="drawer-item active" data-dr="Обзор">Обзор</button>
+          <button type="button" class="drawer-item" data-dr="Компоненты">Компоненты</button>
+          <button type="button" class="drawer-item" data-dr="Токены">Токены</button>
+          <button type="button" class="drawer-item" data-dr="Релизы">Релизы</button>
+        </aside>
+        <div class="nav-sim-top">
+          <button type="button" class="h-btn" id="btn-drawer" style="padding:6px 10px;border-radius:10px" aria-label="Открыть меню">☰</button>
+          <span style="font-size:13px;font-weight:700;color:var(--ink-light)" id="nav-sim-header">Обзор · Главная</span>
+        </div>
+        <div class="nav-sim-body">
+          <div class="nav-sim-title" id="nav-sim-title">Лента активности</div>
+          <div class="nav-sim-sub" id="nav-sim-sub">Последние сборки: 1.0.5 (GitHub Packages)</div>
+        </div>
+        <div class="bottom-nav" role="tablist">
+          <button type="button" class="bnav-item active" data-bn="Главная" data-sub="Последние сборки: 1.0.5 (GitHub Packages)">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg><span>Главная</span>
+          </button>
+          <button type="button" class="bnav-item" data-bn="Поиск" data-sub="Поиск по 28 компонентам Hromi UI">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Поиск</span>
+          </button>
+          <button type="button" class="bnav-item" data-bn="Логи" data-sub="2 новых уведомления из Actions">
+            <span class="bnav-dot"></span>
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Логи</span>
+          </button>
+          <button type="button" class="bnav-item" data-bn="Профиль" data-sub="Polomany · Pavlodar">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Профиль</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="data" data-new="1">
+    <div class="sec-head-row">
+      <h2>Аватары и Skeleton</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="avatar-row">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="avatar sm" style="background:var(--surface-mid);color:var(--ink-light)">H</div>
+          <div class="avatar" style="background:var(--surface-light);color:var(--ink-dark)">HR<span class="avatar-status"></span></div>
+          <div class="avatar lg sq" style="background:var(--surface-white);color:var(--ink-dark)">PM<span class="avatar-status off"></span></div>
+        </div>
+        <div class="avatar-group" aria-label="Команда">
+          <div class="avatar sm" style="background:var(--surface-dark);color:var(--ink-light)">A</div>
+          <div class="avatar sm" style="background:var(--surface-mid);color:var(--ink-light)">B</div>
+          <div class="avatar sm" style="background:var(--surface-light);color:var(--ink-dark)">C</div>
+          <div class="avatar sm" style="background:var(--surface-white);color:var(--ink-dark)">+3</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px">
+        <span style="font-size:12px;color:var(--ink-muted)">Skeleton-загрузка карточки</span>
+        <button type="button" class="h-btn" id="btn-toggle-skel" style="padding:7px 10px;font-size:12px">Показать контент</button>
+      </div>
+      <div class="skel-card" id="skel-loading">
+        <div class="skel" style="width:42px;height:42px;border-radius:12px;flex-shrink:0"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+          <div class="skel" style="height:12px;width:62%"></div>
+          <div class="skel" style="height:10px;width:90%"></div>
+        </div>
+      </div>
+      <div class="skel-card" id="skel-ready" style="display:none">
+        <div class="avatar sq" style="background:var(--surface-white);color:var(--ink-dark)">1.0</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+          <div style="font-size:14px;font-weight:700;color:var(--ink-light)">hromi-ui 1.0.5</div>
+          <div style="font-size:12px;color:var(--ink-muted)">Сборка успешна · 2m 50s · без лагов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="input" data-new="1">
+    <div class="sec-head-row">
+      <h2>Степпер, Рейтинг и Пагинация</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div class="stepper" aria-label="Степпер количества">
+          <button type="button" id="st-minus" aria-label="Уменьшить">−</button>
+          <span class="stepper-val" id="st-val">4</span>
+          <button type="button" id="st-plus" aria-label="Увеличить">+</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="stars" id="h-stars" aria-label="Рейтинг">
+            <button type="button" class="star-btn on" data-s="1" aria-label="1 звезда"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 21 12 17.7 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></button>
+            <button type="button" class="star-btn on" data-s="2" aria-label="2 звезды"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 21 12 17.7 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></button>
+            <button type="button" class="star-btn on" data-s="3" aria-label="3 звезды"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 21 12 17.7 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></button>
+            <button type="button" class="star-btn on" data-s="4" aria-label="4 звезды"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 21 12 17.7 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></button>
+            <button type="button" class="star-btn" data-s="5" aria-label="5 звёзд"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 21 12 17.7 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg></button>
+          </div>
+          <span style="font-size:12px;color:var(--ink-muted);min-width:34px" id="star-lbl">4 / 5</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="pagination" id="h-pagination">
+          <button type="button" class="pg-btn" id="pg-prev" aria-label="Предыдущая">‹</button>
+          <button type="button" class="pg-btn active" data-p="1">1</button>
+          <button type="button" class="pg-btn" data-p="2">2</button>
+          <button type="button" class="pg-btn" data-p="3">3</button>
+          <span style="color:var(--ink-muted);font-size:12px;padding:0 2px">…</span>
+          <button type="button" class="pg-btn" data-p="8">8</button>
+          <button type="button" class="pg-btn" id="pg-next" aria-label="Следующая">›</button>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted)" id="pg-lbl">Стр. 1 из 8</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="nav" data-new="1">
+    <div class="sec-head-row">
+      <h2>Breadcrumbs и Шаги</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <nav class="breadcrumbs" id="h-crumbs" aria-label="Хлебные крошки">
+        <button type="button" class="crumb" data-c="Главная">Главная</button>
+        <span class="crumb-sep">/</span>
+        <button type="button" class="crumb" data-c="Hromi">Hromi</button>
+        <span class="crumb-sep">/</span>
+        <button type="button" class="crumb" data-c="UI Kit">UI Kit</button>
+        <span class="crumb-sep">/</span>
+        <button type="button" class="crumb active" data-c="Релиз">Релиз</button>
+      </nav>
+      <div class="steps-row" id="h-steps">
+        <button type="button" class="step-node done" data-step="0">
+          <span class="step-dot">✓</span><span class="step-lbl">Код</span>
+        </button>
+        <button type="button" class="step-node active" data-step="1">
+          <span class="step-dot">2</span><span class="step-lbl">Подпись</span>
+        </button>
+        <button type="button" class="step-node" data-step="2">
+          <span class="step-dot">3</span><span class="step-lbl">Релиз</span>
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span style="font-size:12px;color:var(--ink-muted)" id="step-desc">Шаг 2: Подпись APK и артефактов</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="h-btn" id="step-prev" style="padding:7px 10px;font-size:12px">Назад</button>
+          <button type="button" class="h-btn white" id="step-next" style="padding:7px 10px;font-size:12px">Далее</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="feedback" data-new="1">
+    <div class="sec-head-row">
+      <h2>Empty State и Extended FAB</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="empty-box" id="empty-box">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="border-radius:12px;border:1px solid var(--line);box-shadow:0 3px 0 var(--line)">
+          <rect width="64" height="64" fill="#191A1C"/>
+          <rect x="-6" y="28" width="46" height="14" rx="7" transform="rotate(-45 17 35)" fill="#393B40"/>
+          <rect x="6" y="34" width="48" height="16" rx="8" transform="rotate(-45 30 42)" fill="#C7CBD1"/>
+          <rect x="16" y="42" width="48" height="18" rx="9" transform="rotate(-45 40 51)" fill="#FFFFFF"/>
+          <rect x="34" y="48" width="32" height="12" rx="6" transform="rotate(-45 50 54)" fill="#777A80"/>
+        </svg>
+        <div style="font-size:15px;font-weight:700;color:var(--ink-light)">Пока нет релизов</div>
+        <div style="font-size:12px;color:var(--ink-muted);max-width:260px">Создай первый тег v1.0.5, чтобы опубликовать сборку в Maven Central</div>
+        <button type="button" class="h-btn white" id="btn-empty-cta">Создать тег v1.0.5</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px">
+        <button type="button" class="ext-fab" id="ext-fab">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="ext-fab-lbl">Новая сборка</span>
+        </button>
+        <button type="button" class="h-btn" id="btn-toggle-fab" style="font-size:12px;padding:8px 12px">Свернуть FAB</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-cat="data" data-new="1">
+    <div class="sec-head-row">
+      <h2>Палитра и Токены</h2>
+      <span class="new-pill">Новое</span>
+    </div>
+    <div class="panel">
+      <div class="swatch-grid" id="h-swatches">
+        <button type="button" class="swatch-btn" data-hex="#191A1C"><span class="swatch-chip" style="background:#191A1C"></span><span class="swatch-meta"><span class="swatch-name">PageBg</span><span class="swatch-hex">#191A1C</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#212326"><span class="swatch-chip" style="background:#212326"></span><span class="swatch-meta"><span class="swatch-name">Surface</span><span class="swatch-hex">#212326</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#2B2D30"><span class="swatch-chip" style="background:#2B2D30"></span><span class="swatch-meta"><span class="swatch-name">SurfaceDark</span><span class="swatch-hex">#2B2D30</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#393B40"><span class="swatch-chip" style="background:#393B40"></span><span class="swatch-meta"><span class="swatch-name">SurfaceMid</span><span class="swatch-hex">#393B40</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#C7CBD1"><span class="swatch-chip" style="background:#C7CBD1"></span><span class="swatch-meta"><span class="swatch-name">SurfaceLight</span><span class="swatch-hex">#C7CBD1</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#FFFFFF"><span class="swatch-chip" style="background:#FFFFFF"></span><span class="swatch-meta"><span class="swatch-name">SurfaceWhite</span><span class="swatch-hex">#FFFFFF</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#8C919B"><span class="swatch-chip" style="background:#8C919B"></span><span class="swatch-meta"><span class="swatch-name">InkMuted</span><span class="swatch-hex">#8C919B</span></span></button>
+        <button type="button" class="swatch-btn" data-hex="#000000"><span class="swatch-chip" style="background:#000000"></span><span class="swatch-meta"><span class="swatch-name">Outline</span><span class="swatch-hex">#000000</span></span></button>
+      </div>
+      <div style="margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06)">
+        <div class="type-row"><span style="font-size:24px;font-weight:700;letter-spacing:-.02em">Display Hromi</span><span class="type-meta">28 / 700</span></div>
+        <div class="type-row"><span style="font-size:16px;font-weight:700">Title Компонент</span><span class="type-meta">16 / 700</span></div>
+        <div class="type-row"><span style="font-size:14px;font-weight:500">Body Описание состояния</span><span class="type-meta">14 / 500</span></div>
+        <div class="type-row"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted)">Caption Секция</span><span class="type-meta">12 / 700</span></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div id="notif-stack" aria-live="polite" aria-label="Уведомления"></div>
@@ -1988,6 +2649,29 @@ body{padding-bottom:96px}
 <button type="button" id="fab" aria-label="Создать проект">
   <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
+<div class="modal-backdrop" id="hromi-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="hromi-dialog-title">
+  <div class="modal-card">
+    <h3 class="modal-title" id="hromi-dialog-title">Опубликовать v1.0.5?</h3>
+    <p class="modal-desc" id="hromi-dialog-desc">Релиз будет подписан GPG-ключом и отправлен в Maven Central. Продолжить?</p>
+    <div class="modal-actions">
+      <button type="button" class="h-btn ghost" id="hromi-dialog-cancel">Отмена</button>
+      <button type="button" class="h-btn white" id="hromi-dialog-ok">Подтвердить</button>
+    </div>
+  </div>
+</div>
+<div class="sheet-backdrop" id="hromi-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Выбор цели сборки">
+  <div class="sheet-card">
+    <div class="sheet-handle"></div>
+    <h3 class="modal-title" style="margin:0">Цель сборки</h3>
+    <button type="button" class="sheet-opt selected" data-sh="Android Release APK">Android Release APK <span>✓</span></button>
+    <button type="button" class="sheet-opt" data-sh="Android Library (.aar)">Android Library (.aar)</button>
+    <button type="button" class="sheet-opt" data-sh="Desktop JVM (.jar)">Desktop JVM (.jar)</button>
+    <div class="modal-actions" style="margin-top:6px">
+      <button type="button" class="h-btn ghost" id="hromi-sheet-close">Закрыть</button>
+      <button type="button" class="h-btn white" id="hromi-sheet-apply">Применить</button>
+    </div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3011,6 +3695,291 @@ function scheduleSink(){
 addEventListener('scroll',scheduleSink,{passive:true});
 addEventListener('resize',scheduleSink,{passive:true});
 applyScrollSink();
+
+/* ——— Верхние табы (фильтр секций) ——— */
+const topTabs = Array.from(document.querySelectorAll('#top-tabs .top-tab'));
+const allSections = Array.from(document.querySelectorAll('main > section'));
+function updateTabCounts(){
+  const counts = {all: allSections.length, input:0, nav:0, data:0, feedback:0, new:0};
+  for(const s of allSections){
+    const c = s.dataset.cat;
+    if(c && counts[c] !== undefined) counts[c]++;
+    if(s.dataset.new === '1') counts.new++;
+  }
+  for(const [k,v] of Object.entries(counts)){
+    const el = document.getElementById('cnt-' + k);
+    if(el) el.textContent = v;
+  }
+}
+updateTabCounts();
+
+function applyTopTab(filter){
+  for(const t of topTabs){
+    const active = t.dataset.filter === filter;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+    if(active && t.scrollIntoView) t.scrollIntoView({inline:'nearest', block:'nearest', behavior:'smooth'});
+  }
+  for(const s of allSections){
+    const show = filter === 'all' || (filter === 'new' ? s.dataset.new === '1' : s.dataset.cat === filter);
+    s.classList.toggle('tab-hidden', !show);
+  }
+  if(window.scrollY > 90) window.scrollTo({top:0, behavior:'smooth'});
+  requestAnimationFrame(applyScrollSink);
+}
+for(const t of topTabs){
+  t.addEventListener('click', () => applyTopTab(t.dataset.filter));
+}
+
+/* ——— Safe copy helper ——— */
+function copyTextSafe(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('Скопировано: '+txt)).catch(()=>fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Скопировано: '+txt); }
+  catch(_){ showToast('HEX: '+txt); }
+  document.body.removeChild(ta);
+}
+
+/* ——— Dialog & Bottom Sheet ——— */
+const dlgBackdrop = document.getElementById('hromi-dialog-backdrop');
+const dlgTitle = document.getElementById('hromi-dialog-title');
+const dlgDesc = document.getElementById('hromi-dialog-desc');
+const dlgOk = document.getElementById('hromi-dialog-ok');
+const modalLastState = document.getElementById('modal-last-state');
+let currentDlgMode = 'publish';
+
+function openDialog(mode){
+  currentDlgMode = mode;
+  if(mode === 'delete'){
+    dlgTitle.textContent = 'Удалить старый APK?';
+    dlgDesc.textContent = 'Файл будет удалён из кеша HromiTestApp. Это действие нельзя отменить.';
+    dlgOk.textContent = 'Удалить';
+  } else {
+    dlgTitle.textContent = 'Опубликовать v1.0.5?';
+    dlgDesc.textContent = 'Релиз будет подписан GPG-ключом и отправлен в Maven Central. Продолжить?';
+    dlgOk.textContent = 'Подтвердить';
+  }
+  dlgBackdrop.classList.add('open');
+}
+document.getElementById('btn-open-dialog').addEventListener('click', () => openDialog('publish'));
+document.getElementById('btn-open-confirm').addEventListener('click', () => openDialog('delete'));
+document.getElementById('hromi-dialog-cancel').addEventListener('click', () => {
+  dlgBackdrop.classList.remove('open');
+  modalLastState.textContent = 'Диалог: нажата «Отмена»';
+});
+dlgOk.addEventListener('click', () => {
+  dlgBackdrop.classList.remove('open');
+  const msg = currentDlgMode === 'delete' ? 'Файл удалён' : 'Релиз v1.0.5 подтверждён';
+  modalLastState.textContent = 'Диалог: ' + msg;
+  showToast(msg);
+});
+dlgBackdrop.addEventListener('click', e => { if(e.target === dlgBackdrop) dlgBackdrop.classList.remove('open'); });
+
+const sheetBackdrop = document.getElementById('hromi-sheet-backdrop');
+let selectedSheetOpt = 'Android Release APK';
+document.getElementById('btn-open-sheet').addEventListener('click', () => sheetBackdrop.classList.add('open'));
+document.getElementById('hromi-sheet-close').addEventListener('click', () => sheetBackdrop.classList.remove('open'));
+sheetBackdrop.addEventListener('click', e => { if(e.target === sheetBackdrop) sheetBackdrop.classList.remove('open'); });
+document.querySelectorAll('#hromi-sheet-backdrop .sheet-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#hromi-sheet-backdrop .sheet-opt').forEach(b => {
+      b.classList.remove('selected');
+      const sp = b.querySelector('span'); if(sp) sp.remove();
+    });
+    btn.classList.add('selected');
+    const tick = document.createElement('span'); tick.textContent = '✓'; btn.appendChild(tick);
+    selectedSheetOpt = btn.dataset.sh;
+  });
+});
+document.getElementById('hromi-sheet-apply').addEventListener('click', () => {
+  sheetBackdrop.classList.remove('open');
+  modalLastState.textContent = 'Bottom Sheet: выбрано «' + selectedSheetOpt + '»';
+  showToast('Выбрано: ' + selectedSheetOpt);
+});
+
+addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    dlgBackdrop.classList.remove('open');
+    sheetBackdrop.classList.remove('open');
+    hSelect.classList.remove('open');
+    hCtx.classList.remove('open');
+    navSim.classList.remove('drawer-open');
+  }
+});
+
+/* ——— Dropdown & Popup Menu ——— */
+const hSelect = document.getElementById('h-select');
+const hSelectBtn = document.getElementById('h-select-btn');
+const hSelectLbl = document.getElementById('h-select-lbl');
+const hCtx = document.getElementById('h-ctx');
+const hCtxBtn = document.getElementById('h-ctx-btn');
+
+hSelectBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const open = hSelect.classList.toggle('open');
+  hSelectBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  hCtx.classList.remove('open');
+});
+document.querySelectorAll('#h-select-menu .dd-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('#h-select-menu .dd-item').forEach(i => {
+      i.classList.remove('selected');
+      const sp = i.querySelector('span'); if(sp) sp.remove();
+    });
+    item.classList.add('selected');
+    const sp = document.createElement('span'); sp.textContent = '✓'; item.appendChild(sp);
+    hSelectLbl.textContent = 'Репозиторий: ' + item.dataset.val;
+    hSelect.classList.remove('open');
+    hSelectBtn.setAttribute('aria-expanded', 'false');
+    showToast('Источник: ' + item.dataset.val);
+  });
+});
+hCtxBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  hCtx.classList.toggle('open');
+  hSelect.classList.remove('open');
+});
+document.querySelectorAll('#h-ctx-menu .dd-item').forEach(item => {
+  item.addEventListener('click', () => {
+    hCtx.classList.remove('open');
+    showToast('Действие: ' + item.dataset.ctx);
+  });
+});
+document.addEventListener('click', () => {
+  hSelect.classList.remove('open');
+  hSelectBtn.setAttribute('aria-expanded', 'false');
+  hCtx.classList.remove('open');
+});
+
+/* ——— Bottom Nav & Drawer ——— */
+const navSim = document.getElementById('nav-sim');
+const navHeader = document.getElementById('nav-sim-header');
+const navTitle = document.getElementById('nav-sim-title');
+const navSub = document.getElementById('nav-sim-sub');
+document.getElementById('btn-drawer').addEventListener('click', () => navSim.classList.toggle('drawer-open'));
+document.getElementById('drawer-bg').addEventListener('click', () => navSim.classList.remove('drawer-open'));
+document.querySelectorAll('#nav-sim .drawer-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#nav-sim .drawer-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    navHeader.textContent = btn.dataset.dr + ' · Drawer';
+    navTitle.textContent = 'Раздел: ' + btn.dataset.dr;
+    navSim.classList.remove('drawer-open');
+    showToast('Открыто: ' + btn.dataset.dr);
+  });
+});
+document.querySelectorAll('#nav-sim .bnav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#nav-sim .bnav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    navHeader.textContent = 'Обзор · ' + btn.dataset.bn;
+    navTitle.textContent = btn.dataset.bn;
+    navSub.textContent = btn.dataset.sub;
+  });
+});
+
+/* ——— Skeleton toggle ——— */
+let skelLoaded = false;
+const skelBtn = document.getElementById('btn-toggle-skel');
+const skelLoadEl = document.getElementById('skel-loading');
+const skelReadyEl = document.getElementById('skel-ready');
+skelBtn.addEventListener('click', () => {
+  skelLoaded = !skelLoaded;
+  skelLoadEl.style.display = skelLoaded ? 'none' : 'flex';
+  skelReadyEl.style.display = skelLoaded ? 'flex' : 'none';
+  skelBtn.textContent = skelLoaded ? 'Показать Skeleton' : 'Показать контент';
+});
+
+/* ——— Stepper, Rating & Pagination ——— */
+let stCount = 4;
+const stVal = document.getElementById('st-val');
+document.getElementById('st-minus').addEventListener('click', () => {
+  stCount = Math.max(0, stCount - 1);
+  stVal.textContent = stCount;
+});
+document.getElementById('st-plus').addEventListener('click', () => {
+  stCount = Math.min(99, stCount + 1);
+  stVal.textContent = stCount;
+});
+const starBtns = Array.from(document.querySelectorAll('#h-stars .star-btn'));
+const starLbl = document.getElementById('star-lbl');
+starBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const v = Number(btn.dataset.s);
+    starBtns.forEach(b => b.classList.toggle('on', Number(b.dataset.s) <= v));
+    starLbl.textContent = v + ' / 5';
+    showToast('Оценка: ' + v + ' из 5');
+  });
+});
+let curPage = 1;
+const pgLbl = document.getElementById('pg-lbl');
+const pgBtns = Array.from(document.querySelectorAll('#h-pagination .pg-btn[data-p]'));
+function setPage(p){
+  curPage = Math.max(1, Math.min(8, p));
+  pgBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.p) === curPage));
+  pgLbl.textContent = 'Стр. ' + curPage + ' из 8';
+  document.getElementById('pg-prev').disabled = curPage === 1;
+  document.getElementById('pg-next').disabled = curPage === 8;
+}
+pgBtns.forEach(b => b.addEventListener('click', () => setPage(Number(b.dataset.p))));
+document.getElementById('pg-prev').addEventListener('click', () => setPage(curPage - 1));
+document.getElementById('pg-next').addEventListener('click', () => setPage(curPage + 1));
+setPage(1);
+
+/* ——— Breadcrumbs & Steps ——— */
+const crumbBtns = Array.from(document.querySelectorAll('#h-crumbs .crumb'));
+crumbBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    crumbBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('Переход: ' + btn.dataset.c);
+  });
+});
+const stepDescs = [
+  'Шаг 1: Компиляция Kotlin Multiplatform',
+  'Шаг 2: Подпись APK и артефактов',
+  'Шаг 3: Публикация в Maven Central'
+];
+let curStep = 1;
+const stepNodes = Array.from(document.querySelectorAll('#h-steps .step-node'));
+const stepDescEl = document.getElementById('step-desc');
+function renderSteps(){
+  stepNodes.forEach((n, idx) => {
+    n.classList.toggle('done', idx < curStep);
+    n.classList.toggle('active', idx === curStep);
+    n.querySelector('.step-dot').textContent = idx < curStep ? '✓' : String(idx + 1);
+  });
+  stepDescEl.textContent = stepDescs[curStep];
+  document.getElementById('step-prev').disabled = curStep === 0;
+  document.getElementById('step-next').disabled = curStep === 2;
+}
+stepNodes.forEach((n, idx) => n.addEventListener('click', () => { curStep = idx; renderSteps(); }));
+document.getElementById('step-prev').addEventListener('click', () => { if(curStep > 0){ curStep--; renderSteps(); } });
+document.getElementById('step-next').addEventListener('click', () => { if(curStep < 2){ curStep++; renderSteps(); } });
+renderSteps();
+
+/* ——— Empty State & Extended FAB ——— */
+document.getElementById('btn-empty-cta').addEventListener('click', () => showToast('Тег v1.0.5 создан (демо)'));
+const extFab = document.getElementById('ext-fab');
+const toggleFabBtn = document.getElementById('btn-toggle-fab');
+extFab.addEventListener('click', () => showToast('Запущена новая сборка'));
+toggleFabBtn.addEventListener('click', () => {
+  const compact = extFab.classList.toggle('compact');
+  toggleFabBtn.textContent = compact ? 'Развернуть FAB' : 'Свернуть FAB';
+});
+
+/* ——— Swatches (copy HEX) ——— */
+document.querySelectorAll('#h-swatches .swatch-btn').forEach(btn => {
+  btn.addEventListener('click', () => copyTextSafe(btn.dataset.hex));
+});
 
 wake();
 </script>

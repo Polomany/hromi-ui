@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.polomany"
-version = "1.0.5"
+version = "1.0.6"
 
 kotlin {
     jvm("desktop") {
@@ -63,7 +63,9 @@ publishing {
 
 mavenPublishing {
     publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
-    if (System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey") != null) signAllPublications()
+    if (System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey") != null) {
+        signAllPublications()
+    }
 
     coordinates(group.toString(), "hromi-ui", version.toString())
 

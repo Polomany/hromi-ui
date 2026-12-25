@@ -196,18 +196,58 @@ fun HromiShowcaseScreen() {
         }
     }
 
+    // ——— Состояние верхних табов и новых компонентов ———
+    val topTabFilters = listOf("all", "input", "nav", "data", "feedback", "new")
+    val topTabItems = listOf(
+        "Все" to 28,
+        "Ввод" to 8,
+        "Навигация" to 5,
+        "Данные" to 8,
+        "Фидбек" to 7,
+        "Новые" to 8,
+    )
+    var selectedTopTab by remember { mutableIntStateOf(0) }
+    val activeFilter = topTabFilters[selectedTopTab]
+    fun showSec(cat: String, isNew: Boolean = false): Boolean =
+        activeFilter == "all" || (if (activeFilter == "new") isNew else activeFilter == cat)
+
+    var showDialog by remember { mutableStateOf(false) }
+    var dialogDeleteMode by remember { mutableStateOf(false) }
+    var showSheet by remember { mutableStateOf(false) }
+    var sheetOption by remember { mutableStateOf("Android Release APK") }
+    var dropdownVal by remember { mutableStateOf("GitHub Packages") }
+    var skelLoaded by remember { mutableStateOf(false) }
+    var stepperVal by remember { mutableIntStateOf(4) }
+    var starRating by remember { mutableIntStateOf(4) }
+    var currentPage by remember { mutableIntStateOf(1) }
+    var crumbIdx by remember { mutableIntStateOf(3) }
+    var wizardStep by remember { mutableIntStateOf(1) }
+    var extFabExpanded by remember { mutableStateOf(true) }
+    var modalStatus by remember { mutableStateOf("Нажми кнопку, чтобы открыть окно или шторку") }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(HromiColors.PageBg)
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            // Закреплённые верхние табы-фильтры
+            HromiTopFilterTabs(
+                tabs = topTabItems,
+                selectedIndex = selectedTopTab,
+                onSelect = { idx ->
+                    selectedTopTab = idx
+                    scope.launch { listState.scrollToItem(0) }
+                },
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 6.dp),
+            )
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
             item(key = "sec_0") { // Шапка
             Row(
                 modifier = Modifier
@@ -249,7 +289,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_1") { // 1. Кнопки
+            if (showSec("input")) item(key = "sec_1") { // 1. Кнопки
             HromiSection("Кнопки") {
                 val stretchScale = stretchPct / 100f
                 HromiButtonRow(
@@ -291,7 +331,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_2") { // 2. Переключатели
+            if (showSec("input")) item(key = "sec_2") { // 2. Переключатели
             HromiSection("Переключатели") {
                 HromiPanel() {
                     HromiSwitchRow(
@@ -327,7 +367,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_3") { // 3. Чекбоксы
+            if (showSec("input")) item(key = "sec_3") { // 3. Чекбоксы
             HromiSection("Чекбоксы") {
                 HromiPanel() {
                     HromiCheckboxRow(
@@ -363,7 +403,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_4") { // 4. Радио-кнопки
+            if (showSec("input")) item(key = "sec_4") { // 4. Радио-кнопки
             HromiSection("Радио-кнопки") {
                 HromiPanel() {
                     HromiRadioRow(
@@ -390,7 +430,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_5") { // 5. Ползунки
+            if (showSec("input")) item(key = "sec_5") { // 5. Ползунки
             HromiSection("Ползунки") {
                 HromiPanel() {
                     HromiSliderBlock(
@@ -412,7 +452,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_6") { // 6. Чипы и ввод
+            if (showSec("input")) item(key = "sec_6") { // 6. Чипы и ввод
             HromiSection("Чипы и ввод") {
                 HromiPanel() {
                     FlowRow(
@@ -443,7 +483,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_7") { // 7. Табы
+            if (showSec("nav")) item(key = "sec_7") { // 7. Табы
             HromiSection("Табы") {
                 HromiPanel() {
                     val tabs = listOf("Обзор", "Ключ", "Лог")
@@ -487,7 +527,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_8") { // 8. Прогресс-бар
+            if (showSec("feedback")) item(key = "sec_8") { // 8. Прогресс-бар
             HromiSection("Прогресс-бар") {
                 HromiPanel() {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -535,7 +575,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_9") { // 9. Загрузка
+            if (showSec("feedback")) item(key = "sec_9") { // 9. Загрузка
             HromiSection("Загрузка") {
                 HromiPanel() {
                     Row(
@@ -576,7 +616,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_10") { // 10. Top App Bar
+            if (showSec("nav")) item(key = "sec_10") { // 10. Top App Bar
             HromiSection("Top App Bar") {
                 HromiTopAppBar(
                     title = "Hromi Studio",
@@ -589,7 +629,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_11") { // 11. Cards
+            if (showSec("data")) item(key = "sec_11") { // 11. Cards
             HromiSection("Cards") {
                 HromiCard(
                     title = "Обычная карточка",
@@ -613,7 +653,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_12") { // 12. Icon Buttons & Badge
+            if (showSec("feedback")) item(key = "sec_12") { // 12. Icon Buttons & Badge
             HromiSection("Icon Buttons и Badge") {
                 HromiPanel() {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -644,7 +684,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_13") { // 13. Segmented Buttons
+            if (showSec("nav")) item(key = "sec_13") { // 13. Segmented Buttons
             HromiSection("Segmented Buttons") {
                 HromiPanel() {
                     val segLabels = listOf("День", "Неделя", "Месяц")
@@ -659,7 +699,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_14") { // 14. Snackbar & Tooltip
+            if (showSec("feedback")) item(key = "sec_14") { // 14. Snackbar & Tooltip
             HromiSection("Snackbar и Tooltip") {
                 HromiPanel() {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -689,7 +729,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_15") { // 15. Date Picker
+            if (showSec("data")) item(key = "sec_15") { // 15. Date Picker
             HromiSection("Date Picker") {
                 HromiPanel() {
                     HromiDatePicker(
@@ -703,7 +743,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_16") { // 16. Time Picker
+            if (showSec("data")) item(key = "sec_16") { // 16. Time Picker
             HromiSection("Time Picker") {
                 HromiPanel() {
                     HromiTimePicker(
@@ -716,7 +756,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_17") { // 17. Search Bar & List Items
+            if (showSec("data")) item(key = "sec_17") { // 17. Search Bar & List Items
             HromiSection("Search Bar и List Items") {
                 HromiPanel() {
                     HromiSearchBar(
@@ -756,7 +796,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_18") { // 18. Divider
+            if (showSec("data")) item(key = "sec_18") { // 18. Divider
             HromiSection("Divider") {
                 HromiPanel() {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -768,7 +808,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_19") { // 19. Expansion Panel
+            if (showSec("data")) item(key = "sec_19") { // 19. Expansion Panel
             HromiSection("Expansion Panel") {
                 HromiExpansionPanel(
                     title = "Что такое Hromi?",
@@ -785,7 +825,7 @@ fun HromiShowcaseScreen() {
             }
 
             }
-            item(key = "sec_20") { // 20. Уведомления
+            if (showSec("feedback")) item(key = "sec_20") { // 20. Уведомления
             HromiSection("Уведомления") {
                 HromiPanel() {
                     FlowRow(
@@ -847,9 +887,208 @@ fun HromiShowcaseScreen() {
             }
 
             }
+            if (showSec("feedback", isNew = true)) item(key = "sec_21") { // 21. Диалоги и Bottom Sheet
+                HromiNewSection("Диалоги и Bottom Sheet") {
+                    HromiPanel {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            HromiActionButton("Alert Dialog", true) {
+                                dialogDeleteMode = false
+                                showDialog = true
+                                pulse()
+                            }
+                            HromiActionButton("Bottom Sheet", false) {
+                                showSheet = true
+                                pulse()
+                            }
+                            HromiActionButton("Удалить файл", false) {
+                                dialogDeleteMode = true
+                                showDialog = true
+                                pulse()
+                            }
+                        }
+                        HromiText(modalStatus, color = HromiColors.InkMuted, fontSize = 12.sp)
+                    }
+                }
+            }
+            if (showSec("input", isNew = true)) item(key = "sec_22") { // 22. Dropdown и Меню
+                HromiNewSection("Dropdown и Меню") {
+                    HromiPanel {
+                        HromiDropdown(
+                            labelPrefix = "Репозиторий",
+                            options = listOf("GitHub Packages", "Maven Central", "Local .m2 Cache", "Offline Bundle"),
+                            selectedOption = dropdownVal,
+                            onSelect = {
+                                dropdownVal = it
+                                showToast("Источник: $it")
+                                pulse()
+                            },
+                        )
+                    }
+                }
+            }
+            if (showSec("nav", isNew = true)) item(key = "sec_23") { // 23. Bottom Nav и Drawer
+                HromiNewSection("Bottom Nav и Drawer") {
+                    HromiPanel {
+                        HromiNavPreview(onToast = { showToast(it); pulse() })
+                    }
+                }
+            }
+            if (showSec("data", isNew = true)) item(key = "sec_24") { // 24. Аватары и Skeleton
+                HromiNewSection("Аватары и Skeleton") {
+                    HromiPanel {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                HromiAvatar("H", HromiColors.SurfaceMid, HromiColors.InkLight, size = 30.dp)
+                                HromiAvatar("HR", HromiColors.SurfaceLight, HromiColors.InkDark, size = 40.dp, online = true)
+                                HromiAvatar("PM", HromiColors.SurfaceWhite, HromiColors.InkDark, size = 46.dp, roundedSquare = true, online = false)
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                HromiAvatar("A", HromiColors.SurfaceDark, HromiColors.InkLight, size = 30.dp)
+                                HromiAvatar("B", HromiColors.SurfaceMid, HromiColors.InkLight, size = 30.dp, modifier = Modifier.offset(x = (-8).dp))
+                                HromiAvatar("+3", HromiColors.SurfaceWhite, HromiColors.InkDark, size = 30.dp, modifier = Modifier.offset(x = (-16).dp))
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HromiText("Skeleton-загрузка", color = HromiColors.InkMuted, fontSize = 12.sp)
+                            HromiActionButton(
+                                text = if (skelLoaded) "Показать Skeleton" else "Показать контент",
+                                primary = false,
+                            ) {
+                                skelLoaded = !skelLoaded
+                                pulse()
+                            }
+                        }
+                        HromiSkeletonCard(loaded = skelLoaded)
+                    }
+                }
+            }
+            if (showSec("input", isNew = true)) item(key = "sec_25") { // 25. Степпер, Рейтинг и Пагинация
+                HromiNewSection("Степпер, Рейтинг и Пагинация") {
+                    HromiPanel {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HromiStepper(value = stepperVal, onValueChange = { stepperVal = it; pulse() })
+                            HromiStarRating(rating = starRating, onRatingChange = {
+                                starRating = it
+                                showToast("Оценка: $it из 5")
+                                pulse()
+                            })
+                        }
+                        HromiDivider()
+                        HromiPagination(
+                            currentPage = currentPage,
+                            totalPages = 8,
+                            onPageChange = { currentPage = it; pulse() },
+                        )
+                    }
+                }
+            }
+            if (showSec("nav", isNew = true)) item(key = "sec_26") { // 26. Breadcrumbs и Шаги
+                val crumbs = listOf("Главная", "Hromi", "UI Kit", "Релиз")
+                val steps = listOf("Код", "Подпись", "Релиз")
+                val stepDescs = listOf(
+                    "Шаг 1: Компиляция Kotlin Multiplatform",
+                    "Шаг 2: Подпись APK и артефактов",
+                    "Шаг 3: Публикация в Maven Central",
+                )
+                HromiNewSection("Breadcrumbs и Шаги") {
+                    HromiPanel {
+                        HromiBreadcrumbs(
+                            items = crumbs,
+                            activeIndex = crumbIdx,
+                            onSelect = { crumbIdx = it; showToast("Переход: ${crumbs[it]}"); pulse() },
+                        )
+                        HromiStepWizard(
+                            steps = steps,
+                            currentStep = wizardStep,
+                            onStepClick = { wizardStep = it; pulse() },
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HromiText(
+                                stepDescs[wizardStep],
+                                color = HromiColors.InkMuted,
+                                fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                HromiActionButton("Назад", false) {
+                                    if (wizardStep > 0) wizardStep--
+                                    pulse()
+                                }
+                                HromiActionButton("Далее", true) {
+                                    if (wizardStep < 2) wizardStep++
+                                    pulse()
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (showSec("feedback", isNew = true)) item(key = "sec_27") { // 27. Empty State и Extended FAB
+                HromiNewSection("Empty State и Extended FAB") {
+                    HromiPanel {
+                        HromiEmptyState(
+                            title = "Пока нет релизов",
+                            subtitle = "Создай тег v1.0.6, чтобы опубликовать сборку в Maven Central",
+                            ctaLabel = "Создать тег v1.0.6",
+                            onCtaClick = { showToast("Тег v1.0.6 создан (демо)"); pulse() },
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HromiExtendedFab(
+                                text = "Новая сборка",
+                                expanded = extFabExpanded,
+                                onClick = { showToast("Запущена новая сборка"); pulse() },
+                            )
+                            HromiActionButton(
+                                text = if (extFabExpanded) "Свернуть FAB" else "Развернуть FAB",
+                                primary = false,
+                            ) {
+                                extFabExpanded = !extFabExpanded
+                                pulse()
+                            }
+                        }
+                    }
+                }
+            }
+            if (showSec("data", isNew = true)) item(key = "sec_28") { // 28. Палитра и Токены
+                HromiNewSection("Палитра и Токены") {
+                    HromiPanel {
+                        HromiColorTokens(onTokenClick = { showToast(it); pulse() })
+                    }
+                }
+            }
             item(key = "footer") {
             Spacer(Modifier.height(84.dp))
             }
+        }
+
         }
 
         // ——— Верхний стек уведомлений ———
@@ -913,5 +1152,44 @@ fun HromiShowcaseScreen() {
                 )
             }
         }
-    }
+    
+        // ——— Alert Dialog ———
+        HromiAlertDialog(
+            visible = showDialog,
+            title = if (dialogDeleteMode) "Удалить старый APK?" else "Опубликовать v1.0.6?",
+            description = if (dialogDeleteMode) {
+                "Файл будет удалён из кеша HromiTestApp. Это действие нельзя отменить."
+            } else {
+                "Релиз будет подписан GPG-ключом и отправлен в Maven Central. Продолжить?"
+            },
+            confirmLabel = if (dialogDeleteMode) "Удалить" else "Подтвердить",
+            onConfirm = {
+                showDialog = false
+                val msg = if (dialogDeleteMode) "Файл удалён" else "Релиз v1.0.6 подтверждён"
+                modalStatus = "Диалог: $msg"
+                showToast(msg)
+                pulse(true)
+            },
+            onDismiss = {
+                showDialog = false
+                modalStatus = "Диалог: нажата «Отмена»"
+            },
+        )
+
+        // ——— Bottom Sheet ———
+        HromiBottomSheet(
+            visible = showSheet,
+            title = "Цель сборки",
+            options = listOf("Android Release APK", "Android Library (.aar)", "Desktop JVM (.jar)"),
+            selectedOption = sheetOption,
+            onSelect = { sheetOption = it },
+            onApply = {
+                showSheet = false
+                modalStatus = "Bottom Sheet: выбрано «$sheetOption»"
+                showToast("Выбрано: $sheetOption")
+                pulse(true)
+            },
+            onDismiss = { showSheet = false },
+        )
+}
 }
