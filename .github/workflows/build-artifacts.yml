@@ -3,10 +3,11 @@ name: Build AAR & JAR Artifacts
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -32,5 +33,14 @@ jobs:
           name: hromi-ui-aar-jar
           if-no-files-found: error
           path: |
+            build/outputs/aar/*.aar
+            build/libs/*.jar
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
             build/outputs/aar/*.aar
             build/libs/*.jar
