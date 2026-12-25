@@ -1,0 +1,3018 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hromi — UI Kit</title>
+<meta name="claude:search" content="Полный тест дизайн-системы в тёмной теме Android Studio / IntelliJ: живые кнопки с проминанием и растяжением, переключатели, чекбоксы, радио-кнопки, ползунки, чипы и поле ввода.">
+<style>
+:root{
+  --bg-page:rgb(25,26,28);
+  --surface:#212326;
+  --surface-dark:#2b2d30;
+  --surface-mid:#393b40;
+  --surface-light:#c7cbd1;
+  --surface-white:#ffffff;
+  --ink-light:#dfe1e5;
+  --ink-muted:#8c919b;
+  --ink-dark:#141416;
+  --line:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;background:var(--bg-page);overflow-x:hidden}
+body{
+  font:600 16px/1.35 system-ui,-apple-system,sans-serif;
+  color:var(--ink-light);
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;
+  justify-content:center;
+  padding:28px 16px 56px;
+}
+main{
+  width:min(440px,100%);
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  position:relative;
+  z-index:1;
+}
+header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 4px;
+}
+h1{margin:0;font-size:28px;color:var(--ink-light);letter-spacing:-.02em}
+.badge{
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-dark);
+  background:var(--surface-light);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  white-space:nowrap;
+}
+section{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+h2{
+  margin:0;
+  padding:0 4px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ink-muted);
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:0 4px 0 var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* ——— Живые кнопки ——— */
+.row{display:flex;gap:12px;align-items:center;height:80px;position:relative}
+button.tactile{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  height:64px;
+  border:0;
+  padding:0;
+  font:inherit;
+  font-size:17px;
+  background:none;
+  color:var(--fg);
+  cursor:pointer;
+  outline:0;
+  overflow:visible;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+button.tactile b{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(0 var(--z,5px) 0 #000);
+}
+button.tactile i{
+  position:absolute;
+  inset:-26px;
+  background:var(--bg);
+  pointer-events:none;
+}
+button.tactile span{position:relative;display:inline-block;pointer-events:none}
+button.tactile:focus-visible span{text-decoration:underline}
+.k{--bg:var(--surface-dark);--fg:var(--ink-light)}
+.w{--bg:var(--surface-white);--fg:var(--ink-dark)}
+.l{--bg:var(--surface-light);--fg:var(--ink-dark)}
+.g{--bg:var(--surface-mid);--fg:var(--ink-light)}
+
+/* ——— Общая строка контрола ——— */
+.ctrl-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:46px;
+  padding:4px 4px;
+  cursor:pointer;
+  outline:0;
+  border-radius:12px;
+}
+.ctrl-row+.ctrl-row{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:12px;
+}
+.ctrl-row:focus-visible{
+  box-shadow:0 0 0 2px #fff;
+}
+.ctrl-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ctrl-title{font-size:15px;color:var(--ink-light)}
+.ctrl-sub{font-size:12px;font-weight:500;color:var(--ink-muted)}
+
+/* ——— Переключатели (Toggle Switch) ——— */
+.switch{
+  position:relative;
+  flex:0 0 58px;
+  height:32px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  padding:0;
+  cursor:pointer;
+  outline:0;
+  touch-action:none;
+  transition:background .2s ease,transform .12s ease,box-shadow .12s ease;
+}
+.switch::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:var(--surface-light);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1),width .16s ease,background .2s ease;
+}
+.switch[aria-checked="true"]{
+  background:var(--surface-white);
+}
+.switch[aria-checked="true"]::after{
+  transform:translateX(26px);
+  background:var(--surface-dark);
+}
+.switch:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--line);
+}
+.switch:active::after{
+  width:30px;
+}
+.switch[aria-checked="true"]:active::after{
+  transform:translateX(20px);
+}
+.switch:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* ——— Чекбоксы (Checkbox) ——— */
+.check-input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.check-box{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .18s ease,transform .12s ease,box-shadow .12s ease,border-radius .18s ease;
+}
+.check-box svg{
+  width:16px;
+  height:16px;
+  stroke:var(--ink-dark);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform:scale(0);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.check-input:checked + .check-box{
+  background:var(--surface-white);
+  border-radius:8px;
+}
+.check-input:checked + .check-box svg{
+  transform:scale(1);
+}
+.ctrl-row:active .check-box{
+  transform:translateY(2px) scale(.94);
+  box-shadow:0 1px 0 var(--line);
+}
+.check-input:focus-visible + .check-box{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* ——— Радио-кнопки (Radio) ——— */
+.radio-input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.radio-dot{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .18s ease,transform .12s ease,box-shadow .12s ease;
+}
+.radio-dot::after{
+  content:"";
+  width:12px;
+  height:12px;
+  border-radius:999px;
+  background:var(--ink-dark);
+  transform:scale(0);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.radio-input:checked + .radio-dot{
+  background:var(--surface-white);
+}
+.radio-input:checked + .radio-dot::after{
+  transform:scale(1);
+}
+.ctrl-row:active .radio-dot{
+  transform:translateY(2px) scale(.94);
+  box-shadow:0 1px 0 var(--line);
+}
+.radio-input:focus-visible + .radio-dot{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* ——— Ползунки (Sliders) ——— */
+.slider-block{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:4px;
+}
+.slider-block+.slider-block{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:14px;
+}
+.slider-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.slider-val{
+  font-size:13px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink-dark);
+  background:var(--surface-light);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  border-radius:999px;
+  padding:2px 9px;
+  min-width:52px;
+  text-align:center;
+}
+.slider{
+  position:relative;
+  height:36px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  touch-action:none;
+}
+.slider-track{
+  position:relative;
+  width:100%;
+  height:12px;
+  border-radius:999px;
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.45),0 2px 0 var(--line);
+  overflow:hidden;
+}
+.slider-fill{
+  height:100%;
+  width:50%;
+  background:var(--surface-white);
+  border-radius:999px;
+}
+.slider-thumb{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:28px;
+  height:28px;
+  margin:-14px 0 0 -14px;
+  border-radius:999px;
+  background:var(--surface-white);
+  border:1px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  pointer-events:none;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-radius .16s ease,box-shadow .12s ease;
+}
+.slider.dragging .slider-thumb{
+  transform:translateY(2px) scale(1.14,0.92);
+  border-radius:10px;
+  box-shadow:0 1px 0 var(--line);
+}
+.slider:focus-visible .slider-thumb{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* ——— Чипы (Chips) ——— */
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.chip{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 16px;
+  font:600 14px system-ui,sans-serif;
+  color:var(--ink-light);
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  cursor:pointer;
+  transition:background .16s ease,color .16s ease,transform .12s ease,box-shadow .12s ease,border-radius .16s ease;
+}
+.chip[aria-pressed="true"]{
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border-radius:10px;
+}
+.chip:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--line);
+}
+.chip:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+.action-btn{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 18px;
+  font:700 14px system-ui,sans-serif;
+  color:var(--ink-light);
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  cursor:pointer;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,background .12s ease,border-radius .16s ease;
+}
+.action-btn.primary{
+  background:var(--surface-white);
+  color:var(--ink-dark);
+}
+.action-btn:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--line);
+  border-radius:10px;
+}
+.action-btn:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+
+/* ——— Поле ввода (Input) ——— */
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.field label{font-size:14px;color:var(--ink-light)}
+.field input{
+  width:100%;
+  height:48px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:#141517;
+  color:var(--ink-light);
+  font:600 15px system-ui,sans-serif;
+  padding:0 14px;
+  outline:none;
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.6),0 2px 0 var(--line);
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.field input::placeholder{color:#6f737a;font-weight:500}
+.field input:focus{
+  background:#191a1c;
+  border-color:#c7cbd1;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 2px 0 var(--line);
+}
+
+/* ——— Табы (Tabs) ——— */
+.tabs{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:4px;
+  box-shadow:0 3px 0 var(--line);
+  gap:4px;
+}
+.tabs-pill{
+  position:absolute;
+  top:4px;
+  left:4px;
+  width:calc((100% - 16px) / 3);
+  height:calc(100% - 8px);
+  background:var(--surface-white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 2px 0 var(--line);
+  pointer-events:none;
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1);
+}
+.tab-btn{
+  position:relative;
+  z-index:1;
+  border:0;
+  background:none;
+  color:var(--ink-muted);
+  font:700 14px system-ui,sans-serif;
+  height:38px;
+  border-radius:12px;
+  cursor:pointer;
+  outline:0;
+  transition:color .18s ease,transform .12s ease;
+}
+.tab-btn[aria-selected="true"]{color:var(--ink-dark)}
+.tab-btn:active{transform:translateY(1px)}
+.tab-btn:focus-visible{box-shadow:0 0 0 2px #fff}
+.tab-panel{
+  display:none;
+  padding:4px 2px 0;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--ink-light);
+}
+.tab-panel.active{display:flex;flex-direction:column;gap:8px;animation:tabIn .18s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kv span:first-child{color:var(--ink-muted);font-weight:500}
+.kv span:last-child{font-variant-numeric:tabular-nums}
+.log-box{
+  background:#141517;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  font:500 12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:#bcbec4;
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.55);
+}
+
+/* ——— Прогресс-бары (Progress Bar) ——— */
+.prog-block{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:4px;
+}
+.prog-block+.prog-block{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:14px;
+}
+.prog-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.prog-track{
+  position:relative;
+  width:100%;
+  height:18px;
+  border-radius:999px;
+  background:#141517;
+  border:1px solid var(--line);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.55),0 2px 0 var(--line);
+  overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  width:68%;
+  background:var(--surface-white);
+  border-radius:999px;
+  transition:width .24s cubic-bezier(.22,1,.36,1);
+}
+.prog-indet{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:38%;
+  background:var(--surface-light);
+  border-radius:999px;
+  animation:progSlide 1.35s ease-in-out infinite;
+}
+@keyframes progSlide{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(275%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .prog-indet{animation:none;width:100%;opacity:.5}
+}
+.prog-actions{
+  display:flex;
+  gap:8px;
+  margin-top:4px;
+}
+
+/* ——— Загрузка (Spinner / Dots / Skeleton) ——— */
+.load-grid{
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:14px;
+  padding:6px 4px;
+}
+.load-card{
+  flex:1;
+  min-height:76px;
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 3px 0 var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px;
+}
+.load-label{
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.spinner{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:4px solid #393b40;
+  border-top-color:var(--surface-white);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.goo-svg{
+  width:52px;
+  height:52px;
+  display:block;
+  overflow:visible;
+}
+.goo-rot{
+  transform-origin:32px 32px;
+  animation:gooRotate 1.35s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.goo-dot{
+  fill:var(--surface-white);
+  transform-origin:32px 32px;
+}
+.goo-dot.d1{animation:gooSplit1 1.35s cubic-bezier(.45,.05,.55,.95) infinite}
+.goo-dot.d2{animation:gooSplit2 1.35s cubic-bezier(.45,.05,.55,.95) infinite}
+.goo-dot.d3{animation:gooSplit3 1.35s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes gooRotate{
+  0%,14%{transform:rotate(0deg)}
+  82%,100%{transform:rotate(360deg)}
+}
+@keyframes gooSplit1{
+  0%,10%,90%,100%{transform:translate(0,0);r:11}
+  30%,68%{transform:translate(0,-15px);r:7}
+}
+@keyframes gooSplit2{
+  0%,10%,90%,100%{transform:translate(0,0);r:11}
+  30%,68%{transform:translate(13px,8px);r:7}
+}
+@keyframes gooSplit3{
+  0%,10%,90%,100%{transform:translate(0,0);r:11}
+  30%,68%{transform:translate(-13px,8px);r:7}
+}
+@media (prefers-reduced-motion: reduce){
+  .goo-rot,.goo-dot{animation:none}
+}
+.dots{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:80px;
+  height:32px;
+}
+.dots i{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:11px;
+  height:11px;
+  margin:-5.5px 0 0 -5.5px;
+  border-radius:999px;
+  background:var(--surface-white);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  opacity:0;
+  transform:translateX(-22px) scale(.2);
+  animation:dotOverlap 2s cubic-bezier(.4,0,.2,1) infinite;
+}
+.dots i:nth-child(1){z-index:1;animation-delay:0s}
+.dots i:nth-child(2){z-index:2;background:var(--surface-light);animation-delay:.51s}
+.dots i:nth-child(3){z-index:3;background:#8c919b;animation-delay:1.02s}
+@keyframes dotOverlap{
+  0%{opacity:0;transform:translateX(-28px) scale(.25)}
+  18%{opacity:1;transform:translateX(-14px) scale(1)}
+  48%{opacity:1;transform:translateX(0) scale(1.06)}
+  76%{opacity:1;transform:translateX(14px) scale(.92)}
+  94%,100%{opacity:0;transform:translateX(28px) scale(.2)}
+}
+.skel-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow:0 3px 0 var(--line);
+}
+.skel-av{
+  flex:0 0 38px;
+  height:38px;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+.skel-lines{flex:1;display:flex;flex-direction:column;gap:8px}
+.skel-line{
+  height:11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+}
+.skel-av,.skel-line{
+  background:linear-gradient(90deg,#2b2d30 25%,#3e4147 50%,#2b2d30 75%);
+  background-size:220% 100%;
+  animation:shimmer 1.35s linear infinite;
+}
+@keyframes shimmer{
+  0%{background-position:120% 0}
+  100%{background-position:-120% 0}
+}
+.btn-load{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  height:48px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  font:700 15px system-ui,sans-serif;
+  box-shadow:0 4px 0 var(--line);
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease,background .18s ease,color .18s ease;
+}
+.btn-load:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.btn-load[aria-busy="true"]{
+  background:var(--surface-light);
+  cursor:wait;
+}
+.btn-load .spinner{
+  width:18px;
+  height:18px;
+  border-width:3px;
+  border-color:rgba(20,20,22,.22);
+  border-top-color:var(--ink-dark);
+  display:none;
+}
+.btn-load[aria-busy="true"] .spinner{display:inline-block}
+.btn-load:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+  .spinner,.dots i,.skel-av,.skel-line{animation:none}
+}
+
+/* ——— Анимация цифр (как счёты / одометр) ——— */
+.roll-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.roll-slot{
+  position:relative;
+  display:inline-block;
+  height:1.15em;
+  line-height:1.15em;
+  overflow:hidden;
+  vertical-align:bottom;
+}
+.roll-slot.is-digit{
+  width:.64em;
+  text-align:center;
+}
+.roll-char{
+  display:block;
+  will-change:transform,opacity;
+}
+.roll-char.in{
+  animation:rollIn .26s cubic-bezier(.22,1,.36,1) both;
+}
+.roll-char.out{
+  position:absolute;
+  top:0;left:0;right:0;
+  animation:rollOut .26s cubic-bezier(.22,1,.36,1) both;
+  pointer-events:none;
+}
+@keyframes rollIn{
+  from{transform:translateY(-105%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@keyframes rollOut{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(105%);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .roll-char.in,.roll-char.out{animation:none}
+  .roll-char.out{display:none}
+}
+
+/* ——— Top App Bar ——— */
+.appbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:8px 10px;
+  box-shadow:0 4px 0 var(--line);
+}
+.appbar-title{
+  flex:1;
+  min-width:0;
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink-light);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.appbar-sub{
+  display:block;
+  font-size:11px;
+  font-weight:500;
+  color:var(--ink-muted);
+}
+
+/* ——— Icon Buttons + Badge ——— */
+.icon-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+.icon-btn{
+  position:relative;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-dark);
+  color:var(--ink-light);
+  box-shadow:0 3px 0 var(--line);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  cursor:pointer;
+  outline:0;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,background .16s ease,color .16s ease,border-radius .16s ease;
+}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.square{border-radius:12px}
+.icon-btn.light{background:var(--surface-light);color:var(--ink-dark)}
+.icon-btn.white,.icon-btn[aria-pressed="true"]{background:var(--surface-white);color:var(--ink-dark)}
+.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.icon-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.appbar .icon-btn{flex:0 0 38px;width:38px;height:38px;box-shadow:0 2px 0 var(--line)}
+.appbar .icon-btn svg{width:18px;height:18px}
+
+.badge-dot{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  width:11px;
+  height:11px;
+  border-radius:999px;
+  background:var(--surface-white);
+  border:2px solid var(--line);
+  pointer-events:none;
+}
+.badge-num{
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  min-width:20px;
+  height:20px;
+  padding:0 5px;
+  border-radius:999px;
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  font-size:11px;
+  font-weight:800;
+  line-height:18px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  pointer-events:none;
+}
+.badge-demo{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* ——— Cards ——— */
+.cards-stack{display:flex;flex-direction:column;gap:12px}
+.hcard{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .14s ease;
+}
+.hcard.elevated{background:var(--surface-dark);color:var(--ink-light);box-shadow:0 4px 0 var(--line)}
+.hcard.accent{background:var(--surface-white);color:var(--ink-dark);box-shadow:0 4px 0 var(--line)}
+.hcard.outlined{background:transparent;color:var(--ink-light);border-color:#4b4e55;box-shadow:none}
+.hcard-title{font-size:15px;font-weight:700}
+.hcard-desc{font-size:13px;font-weight:500;opacity:.78;line-height:1.4}
+.hcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:12px;font-weight:700}
+
+/* ——— Segmented Buttons ——— */
+.seg{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-dark);
+  padding:4px;
+  box-shadow:0 3px 0 var(--line);
+  gap:4px;
+}
+.seg-pill{
+  position:absolute;
+  top:4px;
+  left:4px;
+  width:calc((100% - 16px) / 3);
+  height:calc(100% - 8px);
+  border-radius:999px;
+  background:var(--surface-white);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  pointer-events:none;
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.seg button{
+  position:relative;
+  z-index:1;
+  border:0;
+  background:none;
+  color:var(--ink-muted);
+  font:700 13px system-ui,sans-serif;
+  height:36px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:color .18s ease;
+}
+.seg button[aria-pressed="true"]{color:var(--ink-dark)}
+
+/* ——— Tooltip ——— */
+.tip-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tip-wrap{position:relative;display:inline-flex}
+.tooltip{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 10px);
+  transform:translate(-50%,6px) scale(.94);
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border:1px solid var(--line);
+  box-shadow:0 3px 0 var(--line);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+  z-index:15;
+  transition:opacity .16s ease,transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.tooltip::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  margin-left:-5px;
+  border:5px solid transparent;
+  border-top-color:var(--line);
+}
+.tip-wrap.open .tooltip,
+.tip-wrap:hover .tooltip,
+.tip-wrap:focus-within .tooltip{
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+}
+
+/* ——— Date Picker ——— */
+.cal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.cal-month{
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink-light);
+}
+.cal-week,.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  text-align:center;
+}
+.cal-week span{
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-muted);
+  padding:4px 0;
+}
+.cal-day{
+  height:36px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:none;
+  color:var(--ink-light);
+  font:600 13px system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+  transition:transform .12s cubic-bezier(.34,1.56,.64,1),background .14s ease,color .14s ease,box-shadow .12s ease;
+}
+.cal-day:hover{background:var(--surface-dark)}
+.cal-day.muted{color:#5d6168}
+.cal-day.selected{
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border-color:var(--line);
+  box-shadow:0 3px 0 var(--line);
+  font-weight:800;
+  animation:calPop .28s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes calPop{
+  0%{transform:scale(.68);opacity:.65}
+  60%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.cal-grid.slide-next{animation:calSlideNext .24s cubic-bezier(.22,1,.36,1) both}
+.cal-grid.slide-prev{animation:calSlidePrev .24s cubic-bezier(.22,1,.36,1) both}
+.cal-month.slide-next{animation:calSlideNext .22s cubic-bezier(.22,1,.36,1) both}
+.cal-month.slide-prev{animation:calSlidePrev .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes calSlideNext{
+  from{opacity:0;transform:translateX(16px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes calSlidePrev{
+  from{opacity:0;transform:translateX(-16px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.cal-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:10px;
+  font-size:13px;
+  color:var(--ink-muted);
+}
+.cal-picked{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--ink-light);
+  font-weight:700;
+}
+.cal-day:active{transform:scale(.92)}
+.cal-day.empty{pointer-events:none}
+@media (prefers-reduced-motion: reduce){
+  .cal-day.selected,.cal-grid.slide-next,.cal-grid.slide-prev,.cal-month.slide-next,.cal-month.slide-prev{animation:none}
+}
+
+/* ——— Time Picker ——— */
+.time-picker{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:4px 0;
+}
+.time-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.time-box{
+  min-width:68px;
+  height:56px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--input-bg,#141517);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.55),0 3px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  font-weight:800;
+  color:var(--ink-light);
+}
+.time-colon{
+  font-size:26px;
+  font-weight:800;
+  color:var(--ink-muted);
+}
+
+/* ——— Search Bar ——— */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:48px;
+  background:#141517;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:0 10px 0 14px;
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.55),0 3px 0 var(--line);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search-bar:focus-within{
+  border-color:var(--surface-light);
+  box-shadow:0 0 0 2px rgba(255,255,255,.2),0 3px 0 var(--line);
+}
+.search-bar svg{width:18px;height:18px;stroke:var(--ink-muted);stroke-width:2.2;fill:none;flex:0 0 18px}
+.search-bar input{
+  flex:1;
+  min-width:0;
+  border:0;
+  background:none;
+  color:var(--ink-light);
+  font:600 15px system-ui,sans-serif;
+  outline:none;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.search-bar input::placeholder{color:#6f737a;font-weight:500}
+.search-clear{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface-dark);
+  color:var(--ink-light);
+  font:700 14px/1 system-ui,sans-serif;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.search-clear.show{display:inline-flex}
+
+/* ——— Divider ——— */
+.div-stack{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.hdiv{height:1px;width:100%;background:rgba(255,255,255,.14)}
+.hdiv.dashed{height:0;background:none;border-top:1.5px dashed rgba(255,255,255,.22)}
+.hdiv-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+}
+.hdiv-label::before,.hdiv-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+
+/* ——— List Items ——— */
+.list-items{display:flex;flex-direction:column}
+.list-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 6px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:background .14s ease,transform .12s ease;
+}
+.list-item+.list-item{border-top:1px solid rgba(255,255,255,.06)}
+.list-item:active{background:rgba(255,255,255,.05);transform:scale(.99)}
+.list-item.hidden{display:none}
+.list-ico{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink-light);
+}
+.list-ico svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.list-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.list-title{font-size:15px;color:var(--ink-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-sub{font-size:12px;font-weight:500;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-end{font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap}
+.list-empty{font-size:13px;color:var(--ink-muted);text-align:center;padding:12px 0;display:none}
+.list-empty.show{display:block}
+
+/* ——— Expansion Panel ——— */
+.exp-item{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface-dark);
+  box-shadow:0 3px 0 var(--line);
+  overflow:hidden;
+}
+.exp-head{
+  width:100%;
+  border:0;
+  background:none;
+  color:var(--ink-light);
+  font:700 14px system-ui,sans-serif;
+  padding:13px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  cursor:pointer;
+  text-align:left;
+}
+.exp-chev{
+  width:18px;height:18px;
+  stroke:var(--ink-muted);stroke-width:2.5;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.exp-item.open .exp-chev{transform:rotate(180deg);stroke:var(--surface-white)}
+.exp-body{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .24s cubic-bezier(.22,1,.36,1);
+}
+.exp-item.open .exp-body{grid-template-rows:1fr}
+.exp-inner{overflow:hidden}
+.exp-text{
+  padding:0 14px 13px;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.45;
+  color:var(--ink-muted);
+}
+
+/* ——— Система уведомлений (Notifications) ——— */
+#notif-stack{
+  position:fixed;
+  top:max(12px,env(safe-area-inset-top,12px));
+  left:50%;
+  transform:translateX(-50%);
+  width:min(420px,calc(100% - 24px));
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  z-index:40;
+  pointer-events:none;
+}
+.notif{
+  position:relative;
+  pointer-events:auto;
+  overflow:hidden;
+  background:var(--surface-dark);
+  color:var(--ink-light);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:11px 12px 13px;
+  box-shadow:0 5px 0 var(--line);
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  touch-action:pan-y;
+  animation:notifIn .28s cubic-bezier(.34,1.56,.64,1) both;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .2s ease;
+}
+.notif.leaving{
+  opacity:0;
+  transform:translateY(-16px) scale(.94);
+  pointer-events:none;
+}
+@keyframes notifIn{
+  from{opacity:0;transform:translateY(-18px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.notif.is-success{background:var(--surface-white);color:var(--ink-dark)}
+.notif.is-warning{background:var(--surface-light);color:var(--ink-dark)}
+.notif.is-error{background:#231b1c;color:#ffe4e6;border-color:#000}
+.notif-ico{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 0 var(--line);
+}
+.notif.is-success .notif-ico,.notif.is-warning .notif-ico{
+  background:var(--surface-dark);
+  color:var(--surface-white);
+}
+.notif-ico svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.notif-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.notif-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.notif-title{font-size:14px;font-weight:700;line-height:1.25}
+.notif-time{font-size:11px;font-weight:600;opacity:.6;white-space:nowrap}
+.notif-msg{font-size:12px;font-weight:500;opacity:.82;line-height:1.35}
+.notif-act{
+  align-self:flex-start;
+  margin-top:6px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  font:700 12px system-ui,sans-serif;
+  padding:4px 11px;
+  box-shadow:0 2px 0 var(--line);
+  cursor:pointer;
+}
+.notif.is-success .notif-act,.notif.is-warning .notif-act{
+  background:var(--surface-dark);
+  color:var(--surface-white);
+}
+.notif-close{
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
+  border:0;
+  background:none;
+  color:currentColor;
+  opacity:.6;
+  font:700 16px/1 system-ui,sans-serif;
+  cursor:pointer;
+  padding:0;
+  border-radius:999px;
+}
+.notif-close:hover{opacity:1}
+.notif-timer{
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  width:100%;
+  background:currentColor;
+  opacity:.28;
+  transform-origin:left center;
+  animation:notifTimer linear forwards;
+}
+.notif:hover .notif-timer{animation-play-state:paused}
+@keyframes notifTimer{
+  from{transform:scaleX(1)}
+  to{transform:scaleX(0)}
+}
+.notif-triggers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.notif-feed{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.notif-feed-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.notif-feed-empty{
+  font-size:13px;
+  color:var(--ink-muted);
+  text-align:center;
+  padding:10px 0;
+}
+.notif-hist-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:var(--surface-dark);
+  border:1px solid var(--line);
+  font-size:13px;
+}
+.notif-hist-dot{
+  flex:0 0 8px;
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:var(--surface-light);
+}
+.notif-hist-item.is-success .notif-hist-dot{background:var(--surface-white)}
+.notif-hist-item.is-warning .notif-hist-dot{background:#b9bcc2}
+.notif-hist-item.is-error .notif-hist-dot{background:#fda4af}
+.notif-hist-meta{flex:1;min-width:0}
+.notif-hist-title{font-weight:700;color:var(--ink-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-hist-msg{font-size:11px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-hist-time{font-size:11px;color:var(--ink-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ——— Snackbar ——— */
+#snackbar{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translate(-50%,24px);
+  width:min(410px,calc(100% - 28px));
+  background:var(--surface-dark);
+  color:var(--ink-light);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px 12px 10px 16px;
+  box-shadow:0 5px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:14px;
+  font-weight:600;
+  pointer-events:none;
+  opacity:0;
+  z-index:25;
+  transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.56,.64,1);
+}
+#snackbar.show{
+  opacity:1;
+  transform:translate(-50%,0);
+  pointer-events:auto;
+}
+#snackbar button{
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  font:700 13px system-ui,sans-serif;
+  padding:6px 14px;
+  box-shadow:0 2px 0 var(--line);
+  cursor:pointer;
+}
+#snackbar button:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+
+/* ——— FAB ——— */
+#fab{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  box-shadow:0 5px 0 var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:18;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,border-radius .18s ease;
+}
+#fab svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;transition:transform .24s cubic-bezier(.34,1.56,.64,1)}
+#fab:active{transform:translateY(3px) scale(.95);box-shadow:0 2px 0 var(--line);border-radius:14px}
+#fab.rotated svg{transform:rotate(45deg)}
+#fab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* небольшой запас снизу под FAB */
+body{padding-bottom:96px}
+
+/* ——— Проседание элементов у краёв экрана при прокрутке ——— */
+.sink-item{
+  transform-origin:center center;
+  will-change:transform,opacity;
+}
+
+/* ——— Блик под пальцем ——— */
+#glow{
+  display:none;
+  position:fixed;
+  left:0;top:0;
+  width:240px;height:240px;
+  margin:-120px;
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0));
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s;
+  z-index:0;
+  will-change:transform,opacity;
+}
+
+/* ——— Тост (обратная связь) ——— */
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translate(-50%,16px);
+  background:var(--surface-white);
+  color:var(--ink-dark);
+  border:1px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  border-radius:999px;
+  padding:9px 18px;
+  font-size:14px;
+  font-weight:700;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+  z-index:20;
+  white-space:nowrap;
+  max-width:calc(100% - 32px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<main>
+  <header>
+    <h1>Hromi</h1>
+    <span class="badge" id="state-badge">UI Kit · 100%</span>
+  </header>
+
+  <section>
+    <h2>Кнопки</h2>
+    <div class="row">
+      <button class="tactile k" data-label="Старт"><b><i></i></b><span>Старт</span></button>
+      <button class="tactile w" data-label="Файл"><b><i></i></b><span>Файл</span></button>
+      <button class="tactile l" data-label="Ещё"><b><i></i></b><span>Ещё</span></button>
+    </div>
+    <div class="row">
+      <button class="tactile l" data-label="Назад"><b><i></i></b><span>Назад</span></button>
+      <button class="tactile g" data-label="Далее"><b><i></i></b><span>Далее</span></button>
+    </div>
+    <div class="row">
+      <button class="tactile w" data-label="Подписать APK"><b><i></i></b><span>Подписать APK</span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Переключатели</h2>
+    <div class="panel">
+      <div class="ctrl-row" data-switch-row>
+        <div class="ctrl-text">
+          <span class="ctrl-title">Автосохранение</span>
+          <span class="ctrl-sub">Сохранять проект перед сборкой</span>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Автосохранение"></button>
+      </div>
+      <div class="ctrl-row" data-switch-row>
+        <div class="ctrl-text">
+          <span class="ctrl-title">Подпись V2 / V3</span>
+          <span class="ctrl-sub">Проверка целостности всего APK</span>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Подпись V2 / V3"></button>
+      </div>
+      <div class="ctrl-row" data-switch-row>
+        <div class="ctrl-text">
+          <span class="ctrl-title">Виброотклик</span>
+          <span class="ctrl-sub">Короткий импульс при отщёлкивании</span>
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Виброотклик" id="sw-haptic"></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Чекбоксы</h2>
+    <div class="panel">
+      <label class="ctrl-row">
+        <input class="check-input" type="checkbox" checked>
+        <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Проверить хеш SHA-256</span>
+          <span class="ctrl-sub">Перед упаковкой финального файла</span>
+        </div>
+      </label>
+      <label class="ctrl-row">
+        <input class="check-input" type="checkbox">
+        <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Упаковать в ZIP-архив</span>
+          <span class="ctrl-sub">Добавить ключи и отчёт сборки</span>
+        </div>
+      </label>
+      <label class="ctrl-row">
+        <input class="check-input" type="checkbox" checked>
+        <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Создать резервную копию</span>
+          <span class="ctrl-sub">Сохранить старый APK рядом</span>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Радио-кнопки</h2>
+    <div class="panel" role="radiogroup" aria-label="Режим сборки">
+      <label class="ctrl-row">
+        <input class="radio-input" type="radio" name="build-mode" value="Release" checked>
+        <span class="radio-dot" aria-hidden="true"></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Release</span>
+          <span class="ctrl-sub">Оптимизированная финальная сборка</span>
+        </div>
+      </label>
+      <label class="ctrl-row">
+        <input class="radio-input" type="radio" name="build-mode" value="Debug">
+        <span class="radio-dot" aria-hidden="true"></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Debug</span>
+          <span class="ctrl-sub">С логами и символами отладки</span>
+        </div>
+      </label>
+      <label class="ctrl-row">
+        <input class="radio-input" type="radio" name="build-mode" value="Profile">
+        <span class="radio-dot" aria-hidden="true"></span>
+        <div class="ctrl-text" style="flex:1">
+          <span class="ctrl-title">Profile</span>
+          <span class="ctrl-sub">Для замеров FPS и памяти</span>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ползунки</h2>
+    <div class="panel">
+      <div class="slider-block">
+        <div class="slider-head">
+          <span class="ctrl-title">Сила растяжения кнопок</span>
+          <span class="slider-val" id="val-stretch">100%</span>
+        </div>
+        <div class="slider" role="slider" tabindex="0" aria-label="Сила растяжения кнопок" aria-valuemin="0" aria-valuemax="200" aria-valuenow="100" data-min="0" data-max="200" data-value="100" data-out="val-stretch" data-unit="%" id="sl-stretch">
+          <div class="slider-track"><div class="slider-fill"></div></div>
+          <div class="slider-thumb"></div>
+        </div>
+      </div>
+      <div class="slider-block">
+        <div class="slider-head">
+          <span class="ctrl-title">Сжатие ресурсов</span>
+          <span class="slider-val" id="val-compress">65%</span>
+        </div>
+        <div class="slider" role="slider" tabindex="0" aria-label="Сжатие ресурсов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" data-min="0" data-max="100" data-value="65" data-out="val-compress" data-unit="%">
+          <div class="slider-track"><div class="slider-fill"></div></div>
+          <div class="slider-thumb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Чипы и ввод</h2>
+    <div class="panel">
+      <div class="chips" role="group" aria-label="Архитектура APK">
+        <button type="button" class="chip" aria-pressed="true">arm64-v8a</button>
+        <button type="button" class="chip" aria-pressed="false">armeabi-v7a</button>
+        <button type="button" class="chip" aria-pressed="false">x86_64</button>
+      </div>
+      <div class="field" style="margin-top:6px">
+        <label for="apk-name">Имя файла</label>
+        <input id="apk-name" type="text" placeholder="app-release-signed.apk" autocomplete="off">
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Табы</h2>
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Разделы сборки">
+        <div class="tabs-pill" id="tabs-pill" aria-hidden="true"></div>
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Обзор</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="key">Ключ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="log">Лог</button>
+      </div>
+      <div class="tab-panel active" role="tabpanel" data-panel="overview">
+        <div class="kv"><span>Пакет</span><span>com.example.app</span></div>
+        <div class="kv"><span>Версия</span><span>2.4.1 (42)</span></div>
+        <div class="kv"><span>Размер</span><span>18.4 МБ</span></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" data-panel="key">
+        <div class="kv"><span>Алиас</span><span>release-key</span></div>
+        <div class="kv"><span>Схема</span><span>V2 + V3</span></div>
+        <div class="kv"><span>Алгоритм</span><span>RSA 4096</span></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" data-panel="log">
+        <div class="log-box">[ok] zipalign выполнен<br>[ok] ресурсы проверены<br>[..] ожидание подписи</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Прогресс-бар</h2>
+    <div class="panel">
+      <div class="prog-block">
+        <div class="prog-head">
+          <span class="ctrl-title">Подписание APK</span>
+          <span class="slider-val" id="prog-val">68%</span>
+        </div>
+        <div class="prog-track" role="progressbar" aria-label="Подписание APK" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="prog-bar">
+          <div class="prog-fill" id="prog-fill" style="width:68%"></div>
+        </div>
+        <div class="prog-actions">
+          <button type="button" class="action-btn primary" id="btn-prog-run">Запустить</button>
+          <button type="button" class="action-btn" id="btn-prog-reset">Сбросить</button>
+        </div>
+      </div>
+      <div class="prog-block">
+        <div class="prog-head">
+          <span class="ctrl-title">Проверка хеша</span>
+          <span class="ctrl-sub">Неопределённый</span>
+        </div>
+        <div class="prog-track" role="progressbar" aria-label="Проверка хеша">
+          <div class="prog-indet"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Загрузка</h2>
+    <div class="panel">
+      <div class="load-grid">
+        <div class="load-card" role="status" aria-label="Жидкий спиннер">
+          <svg class="goo-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <filter id="hromi-goo" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="blur"/>
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+                <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+              </filter>
+            </defs>
+            <g filter="url(#hromi-goo)">
+              <g class="goo-rot">
+                <circle class="goo-dot d1" cx="32" cy="32" r="11"/>
+                <circle class="goo-dot d2" cx="32" cy="32" r="11"/>
+                <circle class="goo-dot d3" cx="32" cy="32" r="11"/>
+              </g>
+            </g>
+          </svg>
+          <span class="load-label">Загрузка</span>
+        </div>
+        <div class="load-card" role="status" aria-label="Индикатор точками">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="load-label">Точки</span>
+        </div>
+      </div>
+      <div class="skel-card" aria-hidden="true">
+        <div class="skel-av"></div>
+        <div class="skel-lines">
+          <div class="skel-line" style="width:72%"></div>
+          <div class="skel-line" style="width:46%"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-load" id="btn-sim-load" aria-busy="false">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="btn-sim-load-text">Проверить загрузку</span>
+      </button>
+    </div>
+  </section>
+  <section>
+    <h2>Top App Bar</h2>
+    <div class="appbar sink-item" role="banner">
+      <button type="button" class="icon-btn" aria-label="Назад" data-icon-toast="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="appbar-title">
+        Hromi Studio
+        <span class="appbar-sub">v2.4 · Проект открыт</span>
+      </div>
+      <button type="button" class="icon-btn" id="btn-bell" aria-label="Уведомления">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge-num" id="bell-badge">0</span>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Ещё" data-icon-toast="Меню открыто">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cards</h2>
+    <div class="cards-stack">
+      <div class="hcard elevated sink-item">
+        <span class="hcard-title">Обычная карточка</span>
+        <span class="hcard-desc">Базовая поверхность для настроек, файлов и параметров сборки.</span>
+        <div class="hcard-foot"><span>APK · 18.4 МБ</span><span>Готово</span></div>
+      </div>
+      <div class="hcard accent sink-item">
+        <span class="hcard-title">Акцентная карточка</span>
+        <span class="hcard-desc">Выделяет главное действие или важный статус на тёмном фоне.</span>
+        <div class="hcard-foot"><span>Ключ V2 + V3</span><span>Активен</span></div>
+      </div>
+      <div class="hcard outlined sink-item">
+        <span class="hcard-title">Контурная карточка</span>
+        <span class="hcard-desc">Лёгкий вариант без тени — для заметок и второстепенных блоков.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Icon Buttons и Badge</h2>
+    <div class="panel">
+      <div class="icon-row">
+        <button type="button" class="icon-btn" aria-label="Скачать" data-icon-toast="Скачивание начато">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn square" aria-label="Поделиться" data-icon-toast="Ссылка скопирована">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button type="button" class="icon-btn light" aria-label="Избранное" aria-pressed="false" id="btn-star">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Сообщения" data-icon-toast="Непрочитанных: 12">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="badge-num">12</span>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Обновления" data-icon-toast="Есть новое обновление">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Segmented Buttons</h2>
+    <div class="panel">
+      <div class="seg" role="group" aria-label="Период статистики">
+        <div class="seg-pill" id="seg-pill" aria-hidden="true"></div>
+        <button type="button" aria-pressed="true" data-seg="0">День</button>
+        <button type="button" aria-pressed="false" data-seg="1">Неделя</button>
+        <button type="button" aria-pressed="false" data-seg="2">Месяц</button>
+      </div>
+      <div class="kv"><span>Выбрано</span><span id="seg-out">День · 14 сборок</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Snackbar и Tooltip</h2>
+    <div class="panel">
+      <div class="tip-row">
+        <button type="button" class="action-btn primary" id="btn-show-snack">Показать Snackbar</button>
+        <span class="tip-wrap">
+          <button type="button" class="action-btn" data-tip-toggle>Подсказка</button>
+          <span class="tooltip" role="tooltip">Удерживай кнопку, чтобы потянуть</span>
+        </span>
+        <span class="tip-wrap">
+          <button type="button" class="icon-btn" aria-label="Справка" data-tip-toggle>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+          <span class="tooltip" role="tooltip">Формат SHA-256</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Date Picker</h2>
+    <div class="panel">
+      <div class="cal-head">
+        <button type="button" class="icon-btn" id="cal-prev" aria-label="Предыдущий месяц">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="cal-month" id="cal-month">Декабрь 2026</span>
+        <button type="button" class="icon-btn" id="cal-next" aria-label="Следующий месяц">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="cal-week">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-foot">
+        <span>Выбрано</span>
+        <span class="cal-picked"><span class="slider-val" id="cal-day-roll">25</span><span id="cal-my-text">декабря 2026</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Time Picker</h2>
+    <div class="panel">
+      <div class="time-picker">
+        <div class="time-col">
+          <button type="button" class="icon-btn square" data-time="h+" aria-label="Час плюс">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <div class="time-box" id="tp-hour">14</div>
+          <button type="button" class="icon-btn square" data-time="h-" aria-label="Час минус">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="time-col">
+          <button type="button" class="icon-btn square" data-time="m+" aria-label="Минуты плюс">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <div class="time-box" id="tp-min">30</div>
+          <button type="button" class="icon-btn square" data-time="m-" aria-label="Минуты минус">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Search Bar и List Items</h2>
+    <div class="panel">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="search" placeholder="Поиск файлов и ключей…" autocomplete="off">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Очистить">×</button>
+      </div>
+      <div class="list-items" id="list-items">
+        <div class="list-item" data-search="app-release-signed.apk сборка релиз">
+          <div class="list-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="list-meta"><span class="list-title">app-release-signed.apk</span><span class="list-sub">Релиз · V2 + V3</span></div>
+          <span class="list-end">18.4 МБ</span>
+        </div>
+        <div class="list-item" data-search="release-key.jks ключ сертификат">
+          <div class="list-ico"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+          <div class="list-meta"><span class="list-title">release-key.jks</span><span class="list-sub">RSA 4096 · до 2036</span></div>
+          <span class="list-end">4.2 КБ</span>
+        </div>
+        <div class="list-item" data-search="build-report.txt отчёт лог">
+          <div class="list-ico"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+          <div class="list-meta"><span class="list-title">build-report.txt</span><span class="list-sub">Проверено 0 ошибок</span></div>
+          <span class="list-end">12 КБ</span>
+        </div>
+      </div>
+      <div class="list-empty" id="list-empty">Ничего не найдено</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Divider</h2>
+    <div class="panel">
+      <div class="div-stack">
+        <div class="hdiv"></div>
+        <div class="hdiv dashed"></div>
+        <div class="hdiv-label">или</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Expansion Panel</h2>
+    <div class="cards-stack">
+      <div class="exp-item open sink-item">
+        <button type="button" class="exp-head" aria-expanded="true">
+          <span>Что такое Hromi?</span>
+          <svg class="exp-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="exp-body"><div class="exp-inner"><div class="exp-text">Минималистичная тёмная дизайн-система с жёсткими тенями, пружинной физикой и поддержкой мультитача.</div></div></div>
+      </div>
+      <div class="exp-item sink-item">
+        <button type="button" class="exp-head" aria-expanded="false">
+          <span>Можно ли перенести в Android Studio?</span>
+          <svg class="exp-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="exp-body"><div class="exp-inner"><div class="exp-text">Да, весь набор компонентов уже подготовлен под Compose Multiplatform (Android, Desktop, iOS и Wasm).</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="sec-notifs">
+    <h2>Уведомления</h2>
+    <div class="panel">
+      <div class="notif-triggers">
+        <button type="button" class="action-btn" data-fire-notif="info">Инфо</button>
+        <button type="button" class="action-btn primary" data-fire-notif="success">Готово</button>
+        <button type="button" class="action-btn" data-fire-notif="warning">Внимание</button>
+        <button type="button" class="action-btn" data-fire-notif="error">Ошибка</button>
+      </div>
+      <div class="hdiv"></div>
+      <div class="notif-feed-head">
+        <span class="ctrl-title">История <span class="slider-val" id="notif-count" style="margin-left:6px">0</span></span>
+        <button type="button" class="action-btn" id="btn-clear-notifs" style="padding:5px 12px;font-size:12px">Очистить</button>
+      </div>
+      <div class="notif-feed" id="notif-feed">
+        <div class="notif-feed-empty" id="notif-empty">Пока пусто — нажми кнопку выше</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="notif-stack" aria-live="polite" aria-label="Уведомления"></div>
+<div id="snackbar" role="status" aria-live="polite">
+  <span id="snack-text">Файл удалён</span>
+  <button type="button" id="snack-action">Отменить</button>
+</div>
+<button type="button" id="fab" aria-label="Создать проект">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const glow=document.getElementById('glow');
+const toast=document.getElementById('toast');
+const badge=document.getElementById('state-badge');
+const swHaptic=document.getElementById('sw-haptic');
+let toastTimer=0;
+
+/* ——— Анимированные цифры (падают как счёты) ——— */
+function makeRoller(el,initialText,prefix='',suffix=''){
+  el.textContent='';
+  if(prefix){
+    const pre=document.createElement('span');
+    pre.textContent=prefix;
+    el.appendChild(pre);
+  }
+  const wrap=document.createElement('span');
+  wrap.className='roll-num';
+  el.appendChild(wrap);
+  if(suffix){
+    const suf=document.createElement('span');
+    suf.textContent=suffix;
+    el.appendChild(suf);
+  }
+  let prev='';
+  let slots=[];
+
+  const sync=text=>{
+    const str=String(text);
+    if(str===prev)return;
+
+    // выравниваем количество слотов по новой длине (с сохранением разрядов справа)
+    while(slots.length<str.length){
+      const slot=document.createElement('span');
+      slot.className='roll-slot is-digit';
+      wrap.insertBefore(slot,wrap.firstChild);
+      slots.unshift({el:slot,ch:''});
+    }
+    while(slots.length>str.length){
+      const rm=slots.shift();
+      rm.el.remove();
+    }
+
+    for(let i=0;i<str.length;i++){
+      const nextCh=str[i];
+      const slot=slots[i];
+      if(slot.ch===nextCh)continue;
+
+      const oldCh=slot.ch;
+      slot.ch=nextCh;
+
+      // убираем старые отработавшие слои, чтобы не копились при быстром перетаскивании
+      slot.el.querySelectorAll('.out').forEach(n=>n.remove());
+      const cur=slot.el.querySelector('.cur');
+
+      if(REDUCED||oldCh===''){
+        slot.el.textContent='';
+        const sp=document.createElement('span');
+        sp.className='roll-char cur';
+        sp.textContent=nextCh;
+        slot.el.appendChild(sp);
+        continue;
+      }
+
+      if(cur){
+        cur.className='roll-char out';
+        cur.addEventListener('animationend',()=>cur.remove(),{once:true});
+      }
+      const incoming=document.createElement('span');
+      incoming.className='roll-char cur in';
+      incoming.textContent=nextCh;
+      slot.el.appendChild(incoming);
+    }
+    prev=str;
+  };
+
+  sync(initialText);
+  return sync;
+}
+
+function showToast(msg){
+  toast.textContent=msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),1400);
+}
+
+function haptic(ms=10){
+  if(swHaptic.getAttribute('aria-checked')==='true'&&navigator.vibrate){
+    try{navigator.vibrate(ms)}catch{}
+  }
+}
+
+/* ——— Параметры живых кнопок ——— */
+const PAD=26;
+const RELEASE_DIST=34;
+const BASE_MAX_STRETCH=17;
+const BASE_MAX_SHIFT=5;
+let stretchScale=1;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rollBadge=makeRoller(badge,'100','UI Kit · ','%');
+const EPS=0.04;
+
+let hoverP=null,activeSlider=null;
+const pointers=new Map(); // pointerId -> {id,x,y,type,held,lastSnap}
+let rafId=0,lastTime=0;
+let glowX=-999,glowY=-999,glowOn=false;
+
+const B=[...document.querySelectorAll('button.tactile')].map(el=>({
+  el,
+  row:el.closest('.row'),
+  i:el.querySelector('i'),
+  span:el.querySelector('span'),
+  p:0,fg:1,d:0,x:0,y:0,
+  px:0,py:0,pvx:0,pvy:0,
+  tx:0,ty:0,tvx:0,tvy:0,
+  ax:0,ay:0,key:false,
+  holder:null,
+  lastZ:-1,lastFg:-1,lastH:-1,
+  lastClip:'',lastBg:'',lastTf:'',lastSpanTf:'',lastZi:'',
+  rl:0,rt:0,rw:0,rh:0
+}));
+
+// группируем кнопки по строкам для честного деления расширения
+const rows=[];
+const rowMap=new Map();
+for(const b of B){
+  let list=rowMap.get(b.row);
+  if(!list){list=[];rowMap.set(b.row,list);rows.push(list)}
+  list.push(b);
+}
+
+function wake(){
+  if(rafId)return;
+  lastTime=performance.now();
+  rafId=requestAnimationFrame(frame);
+}
+
+function setGlow(on){
+  if(glowOn===on)return;
+  glowOn=on;
+  glow.style.opacity=on?'1':'0';
+}
+
+function updateGlow(x,y){
+  if(x!==glowX||y!==glowY){
+    glowX=x;glowY=y;
+    glow.style.transform=`translate3d(${glowX}px,${glowY}px,0)`;
+  }
+}
+
+function readRects(){
+  for(const b of B){
+    const R=b.el.getBoundingClientRect();
+    b.rl=R.left-b.tx;
+    b.rt=R.top-b.ty;
+    b.rw=R.width;
+    b.rh=R.height;
+  }
+}
+
+addEventListener('pointerdown',e=>{
+  if(e.target.closest('.slider'))return;
+  const hit=B.find(b=>b.el===e.target.closest('button.tactile'))||null;
+  const ptr={id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,held:null,lastSnap:null};
+  pointers.set(e.pointerId,ptr);
+  if(e.pointerType==='mouse')hoverP={x:e.clientX,y:e.clientY};
+  updateGlow(e.clientX,e.clientY);
+  // setGlow отключён
+  // захватываем кнопку только если она ещё не занята другим пальцем
+  if(hit&&!hit.holder){
+    ptr.held=hit;
+    hit.holder=ptr;
+    const R=hit.el.getBoundingClientRect();
+    hit.ax=e.clientX-(R.left-hit.tx);
+    hit.ay=e.clientY-(R.top-hit.ty);
+  }
+  wake();
+});
+
+addEventListener('pointermove',e=>{
+  if(activeSlider)return;
+  if(e.pointerType==='mouse')hoverP={x:e.clientX,y:e.clientY};
+  const ptr=pointers.get(e.pointerId);
+  if(!ptr){
+    if(e.pointerType==='mouse'){updateGlow(e.clientX,e.clientY);wake()}
+    return;
+  }
+  ptr.x=e.clientX;
+  ptr.y=e.clientY;
+  updateGlow(ptr.x,ptr.y);
+
+  if(ptr.held){
+    const b=ptr.held;
+    const R=b.el.getBoundingClientRect();
+    const l=R.left-b.tx,t=R.top-b.ty,r=R.right-b.tx,bt=R.bottom-b.ty;
+    const cx=Math.max(l,Math.min(r,ptr.x));
+    const cy=Math.max(t,Math.min(bt,ptr.y));
+    if(Math.hypot(ptr.x-cx,ptr.y-cy)>RELEASE_DIST){
+      ptr.lastSnap=b;
+      b.holder=null;
+      ptr.held=null;
+      haptic(8);
+    }else{
+      wake();
+      return;
+    }
+  }
+
+  const elAt=document.elementFromPoint(ptr.x,ptr.y);
+  const next=B.find(b=>b.el===(elAt&&elAt.closest('button.tactile')));
+  if(next&&next!==ptr.lastSnap&&!next.holder){
+    ptr.held=next;
+    next.holder=ptr;
+    const R=next.el.getBoundingClientRect();
+    next.ax=ptr.x-(R.left-next.tx);
+    next.ay=ptr.y-(R.top-next.ty);
+  }else if(!next){
+    ptr.lastSnap=null;
+  }
+  wake();
+});
+
+function releasePointer(e){
+  const ptr=pointers.get(e.pointerId);
+  if(ptr){
+    if(ptr.held){
+      const b=ptr.held;
+      if(!ptr.lastSnap){
+        showToast(`Нажато: ${b.el.dataset.label||b.span.textContent}`);
+        haptic(6);
+      }
+      b.holder=null;
+      ptr.held=null;
+    }
+    pointers.delete(e.pointerId);
+  }
+  if(e.pointerType!=='mouse'&&pointers.size===0)hoverP=null;
+  if(pointers.size===0)setGlow(false);
+  wake();
+}
+addEventListener('pointerup',releasePointer);
+addEventListener('pointercancel',releasePointer);
+document.documentElement.addEventListener('pointerleave',()=>{if(pointers.size===0){hoverP=null;wake()}});
+addEventListener('resize',wake);
+addEventListener('scroll',wake,{passive:true});
+
+B.forEach(b=>{
+  b.el.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){
+      if(!b.key){
+        b.key=true;
+        showToast(`Нажато: ${b.el.dataset.label||b.span.textContent}`);
+      }
+      wake();
+    }
+  });
+  b.el.addEventListener('keyup',()=>{b.key=false;wake()});
+  b.el.addEventListener('blur',()=>{b.key=false;wake()});
+});
+
+function shape(w,h,r,px,py,depth,ax,ay,pullX,pullY){
+  const hasPull=Math.abs(pullX)>0.05||Math.abs(pullY)>0.05;
+  const hasDent=depth>0.05;
+  const pts=[];
+  const line=(x1,y1,x2,y2,nx,ny)=>{
+    const len=Math.hypot(x2-x1,y2-y1);
+    const n=(hasPull||hasDent)?Math.max(1,Math.ceil(len/8)):1;
+    for(let k=0;k<n;k++)pts.push([x1+(x2-x1)*k/n,y1+(y2-y1)*k/n,nx,ny]);
+  };
+  const arcSteps=(hasPull||hasDent)?6:5;
+  const arc=(cx,cy,a)=>{
+    for(let k=0;k<arcSteps;k++){
+      const t=a+k/arcSteps*Math.PI/2,c=Math.cos(t),s=Math.sin(t);
+      pts.push([cx+r*c,cy+r*s,-c,-s]);
+    }
+  };
+  line(r,0,w-r,0,0,1);arc(w-r,r,-Math.PI/2);
+  line(w,r,w,h-r,-1,0);arc(w-r,h-r,0);
+  line(w-r,h,r,h,0,-1);arc(r,h-r,Math.PI/2);
+  line(0,h-r,0,r,1,0);arc(r,r,Math.PI);
+
+  const spread=hasPull?1800+Math.hypot(pullX,pullY)*70:1;
+  const maxW=w+PAD*2,maxH=h+PAD*2;
+  let out='polygon(';
+  for(let idx=0;idx<pts.length;idx++){
+    const pt=pts[idx];
+    let x=pt[0],y=pt[1];
+    if(hasDent){
+      const d=depth*Math.exp(-((x-px)**2+(y-py)**2)/1600);
+      x+=pt[2]*d;
+      y+=pt[3]*d;
+    }
+    if(hasPull){
+      const f=Math.exp(-((x-ax)**2+(y-ay)**2)/spread);
+      x+=pullX*f;
+      y+=pullY*f;
+    }
+    const fx=x+PAD<0?0:(x+PAD>maxW?maxW:x+PAD);
+    const fy=y+PAD<0?0:(y+PAD>maxH?maxH:y+PAD);
+    if(idx)out+=',';
+    out+=fx.toFixed(1)+'px '+fy.toFixed(1)+'px';
+  }
+  return out+')';
+}
+
+function frame(now){
+  const dt=Math.min(2,Math.max(0.5,(now-lastTime)/16.667));
+  lastTime=now;
+  let active=false;
+  const maxStretch=BASE_MAX_STRETCH*stretchScale;
+  const maxShift=BASE_MAX_SHIFT*stretchScale;
+  const anyDown=pointers.size>0;
+
+  readRects();
+
+  // считаем сколько кнопок нажато одновременно в каждой строке
+  for(const rowList of rows){
+    let pressedCount=0;
+    for(const b of rowList){
+      if(b.holder||b.key)pressedCount++;
+    }
+    const share=pressedCount>0?0.7/pressedCount:0;
+
+    for(const b of rowList){
+      const holder=b.holder;
+      const on=!!holder||b.key;
+      const targetP=on?1:0;
+      const targetFg=on?1+share:1;
+      const pLerp=REDUCED?1:1-Math.pow(0.8,dt);
+      b.p+=(targetP-b.p)*pLerp;
+      b.fg+=(targetFg-b.fg)*pLerp;
+      if(Math.abs(targetP-b.p)<0.002)b.p=targetP;
+      if(Math.abs(targetFg-b.fg)<0.002)b.fg=targetFg;
+
+      const w=b.rw,h=b.rh;
+      let targetPx=0,targetPy=0,targetTx=0,targetTy=0;
+      let px=0,py=0,depth=0;
+      let litP=null;
+
+      if(holder&&!REDUCED){
+        litP=holder;
+        const l=b.rl,t=b.rt,r=l+w,bt=t+h;
+        const cx=Math.max(l,Math.min(r,holder.x));
+        const cy=Math.max(t,Math.min(bt,holder.y));
+        const vx=holder.x-cx,vy=holder.y-cy;
+        const dist=Math.hypot(vx,vy);
+        if(dist>0.1){
+          const ratio=Math.min(1,dist/RELEASE_DIST);
+          const nx=vx/dist,ny=vy/dist;
+          const elastic=Math.pow(ratio,0.85);
+          targetPx=nx*elastic*maxStretch;
+          targetPy=ny*elastic*maxStretch;
+          targetTx=nx*elastic*maxShift;
+          targetTy=ny*elastic*maxShift;
+          b.ax=cx-l;b.ay=cy-t;
+        }else{
+          b.ax=holder.x-l;b.ay=holder.y-t;
+        }
+      }else if(!on&&!REDUCED){
+        // ищем ближайший палец / курсор для эффекта проминания
+        let bestDist=60,bestPx=0,bestPy=0,bestP=null;
+        for(const p of pointers.values()){
+          const lp=p.x-b.rl,tp=p.y-b.rt;
+          const d=Math.hypot(Math.max(-lp,0,lp-w),Math.max(-tp,0,tp-h));
+          if(d<bestDist){bestDist=d;bestPx=lp;bestPy=tp;bestP=p}
+        }
+        if(!bestP&&hoverP){
+          const lp=hoverP.x-b.rl,tp=hoverP.y-b.rt;
+          const d=Math.hypot(Math.max(-lp,0,lp-w),Math.max(-tp,0,tp-h));
+          if(d<bestDist){bestDist=d;bestPx=lp;bestPy=tp;bestP=hoverP}
+        }
+        if(bestP&&bestDist>0&&bestDist<60){
+          px=bestPx;py=bestPy;
+          depth=14*(1-bestDist/60)*Math.min(1,bestDist/6);
+          if(anyDown)litP=bestP;
+        }
+      }
+
+      if(REDUCED){
+        b.px=0;b.py=0;b.pvx=0;b.pvy=0;
+        b.tx=0;b.ty=0;b.tvx=0;b.tvy=0;
+        b.d=0;
+      }else{
+        const kP=(on?0.36:0.28)*dt,dP=Math.pow(on?0.68:0.64,dt);
+        b.pvx=(b.pvx+(targetPx-b.px)*kP)*dP;
+        b.pvy=(b.pvy+(targetPy-b.py)*kP)*dP;
+        b.px+=b.pvx;b.py+=b.pvy;
+
+        const kT=(on?0.34:0.26)*dt,dT=Math.pow(on?0.7:0.66,dt);
+        b.tvx=(b.tvx+(targetTx-b.tx)*kT)*dT;
+        b.tvy=(b.tvy+(targetTy-b.ty)*kT)*dT;
+        b.tx+=b.tvx;b.ty+=b.tvy;
+
+        if(!on&&Math.abs(b.px)<EPS&&Math.abs(b.pvx)<EPS){b.px=0;b.pvx=0}
+        if(!on&&Math.abs(b.py)<EPS&&Math.abs(b.pvy)<EPS){b.py=0;b.pvy=0}
+        if(!on&&Math.abs(b.tx)<EPS&&Math.abs(b.tvx)<EPS){b.tx=0;b.tvx=0}
+        if(!on&&Math.abs(b.ty)<EPS&&Math.abs(b.tvy)<EPS){b.ty=0;b.tvy=0}
+
+        const dLerp=1-Math.pow(0.75,dt);
+        b.d+=(depth-b.d)*dLerp;
+        if(Math.abs(depth-b.d)<0.02)b.d=depth;
+        if(depth>0){b.x=px;b.y=py}
+      }
+
+      const zi=on?'5':(b.px!==0||b.py!==0?'3':'1');
+      if(zi!==b.lastZi){b.lastZi=zi;b.el.style.zIndex=zi}
+
+      const zVal=+(5-b.p*4).toFixed(2);
+      if(zVal!==b.lastZ){b.lastZ=zVal;b.el.style.setProperty('--z',zVal+'px')}
+
+      const fgVal=+b.fg.toFixed(3);
+      if(fgVal!==b.lastFg){b.lastFg=fgVal;b.el.style.flexGrow=fgVal}
+
+      const hVal=+(64+b.p*18).toFixed(1);
+      if(hVal!==b.lastH){b.lastH=hVal;b.el.style.height=hVal+'px'}
+
+      const baseTy=b.p*4;
+      const tf=`translate3d(${b.tx.toFixed(1)}px,${(baseTy+b.ty).toFixed(1)}px,0)`;
+      if(tf!==b.lastTf){b.lastTf=tf;b.el.style.transform=tf}
+
+      const spanTf=`translate3d(${(b.px*0.18).toFixed(1)}px,${(b.py*0.18).toFixed(1)}px,0)`;
+      if(spanTf!==b.lastSpanTf){b.lastSpanTf=spanTf;b.span.style.transform=spanTf}
+
+      const clip=shape(w,h,h/2+(14-h/2)*b.p,b.x,b.y,b.d,b.ax,b.ay,b.px,b.py);
+      if(clip!==b.lastClip){b.lastClip=clip;b.i.style.clipPath=clip}
+
+      // свечение при нажатии отключено
+
+      if(
+        b.p!==targetP||b.fg!==targetFg||b.d!==depth||
+        b.px!==0||b.py!==0||b.pvx!==0||b.pvy!==0||
+        b.tx!==0||b.ty!==0||b.tvx!==0||b.tvy!==0||on
+      ){
+        active=true;
+      }
+    }
+  }
+
+  rafId=active?requestAnimationFrame(frame):0;
+}
+
+/* ——— Переключатели (Switch) ——— */
+document.querySelectorAll('[data-switch-row]').forEach(row=>{
+  const sw=row.querySelector('.switch');
+  const toggle=()=>{
+    const next=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',String(next));
+    haptic(6);
+    showToast(`${sw.getAttribute('aria-label')}: ${next?'вкл':'выкл'}`);
+  };
+  row.addEventListener('click',e=>{
+    if(e.target===sw)return;
+    toggle();
+  });
+  sw.addEventListener('click',toggle);
+});
+
+/* ——— Чекбоксы и Радио ——— */
+document.querySelectorAll('.check-input').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+    const title=inp.closest('.ctrl-row').querySelector('.ctrl-title').textContent;
+    haptic(5);
+    showToast(`${title}: ${inp.checked?'отмечено':'снято'}`);
+  });
+});
+document.querySelectorAll('.radio-input').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+    if(!inp.checked)return;
+    haptic(5);
+    showToast(`Режим: ${inp.value}`);
+  });
+});
+
+/* ——— Чипы ——— */
+document.querySelectorAll('.chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const next=ch.getAttribute('aria-pressed')!=='true';
+    ch.setAttribute('aria-pressed',String(next));
+    haptic(5);
+    showToast(`${ch.textContent}: ${next?'добавлено':'убрано'}`);
+  });
+});
+
+/* ——— Ползунки (Sliders) ——— */
+document.querySelectorAll('.slider').forEach(sl=>{
+  const min=Number(sl.dataset.min);
+  const max=Number(sl.dataset.max);
+  const unit=sl.dataset.unit||'';
+  const out=document.getElementById(sl.dataset.out);
+  const fill=sl.querySelector('.slider-fill');
+  const thumb=sl.querySelector('.slider-thumb');
+  let val=Number(sl.dataset.value);
+
+  const rollOut=out?makeRoller(out,String(val),'',unit):null;
+  const render=v=>{
+    val=Math.max(min,Math.min(max,Math.round(v)));
+    const pct=(val-min)/(max-min)*100;
+    fill.style.width=pct+'%';
+    thumb.style.left=pct+'%';
+    sl.setAttribute('aria-valuenow',String(val));
+    if(rollOut)rollOut(val);
+    if(sl.id==='sl-stretch'){
+      stretchScale=val/100;
+      rollBadge(val);
+    }
+  };
+  render(val);
+
+  const fromEvent=e=>{
+    const R=sl.getBoundingClientRect();
+    const ratio=Math.max(0,Math.min(1,(e.clientX-R.left)/R.width));
+    render(min+ratio*(max-min));
+  };
+
+  sl.addEventListener('pointerdown',e=>{
+    e.stopPropagation();
+    activeSlider=sl;
+    sl.classList.add('dragging');
+    try{sl.setPointerCapture(e.pointerId)}catch{}
+    fromEvent(e);
+  });
+  sl.addEventListener('pointermove',e=>{
+    if(activeSlider!==sl)return;
+    e.stopPropagation();
+    fromEvent(e);
+  });
+  const end=()=>{
+    if(activeSlider!==sl)return;
+    activeSlider=null;
+    sl.classList.remove('dragging');
+    haptic(4);
+  };
+  sl.addEventListener('pointerup',end);
+  sl.addEventListener('pointercancel',end);
+  sl.addEventListener('keydown',e=>{
+    const step=e.shiftKey?10:5;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){render(val+step);e.preventDefault()}
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){render(val-step);e.preventDefault()}
+  });
+});
+
+/* ——— Табы (Tabs) ——— */
+const tabsPill=document.getElementById('tabs-pill');
+const tabBtns=[...document.querySelectorAll('.tab-btn')];
+const tabPanels=[...document.querySelectorAll('.tab-panel')];
+tabBtns.forEach((btn,idx)=>{
+  btn.addEventListener('click',()=>{
+    tabBtns.forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+    tabsPill.style.transform=`translateX(calc(${idx*100}% + ${idx*4}px))`;
+    const key=btn.dataset.tab;
+    tabPanels.forEach(p=>p.classList.toggle('active',p.dataset.panel===key));
+    haptic(5);
+    showToast(`Вкладка: ${btn.textContent}`);
+  });
+});
+
+/* ——— Прогресс-бар (Progress Bar) ——— */
+const progFill=document.getElementById('prog-fill');
+const progVal=document.getElementById('prog-val');
+const progBar=document.getElementById('prog-bar');
+const btnProgRun=document.getElementById('btn-prog-run');
+const btnProgReset=document.getElementById('btn-prog-reset');
+let progTimer=0,progPct=68;
+
+const rollProg=makeRoller(progVal,'68','','%');
+function setProg(v){
+  progPct=Math.max(0,Math.min(100,Math.round(v)));
+  progFill.style.width=progPct+'%';
+  rollProg(progPct);
+  progBar.setAttribute('aria-valuenow',String(progPct));
+}
+
+btnProgRun.addEventListener('click',()=>{
+  clearInterval(progTimer);
+  if(progPct>=100)setProg(0);
+  haptic(6);
+  showToast('Подписание запущено…');
+  progTimer=setInterval(()=>{
+    if(progPct>=100){
+      clearInterval(progTimer);
+      progTimer=0;
+      haptic(10);
+      showToast('Готово: 100%');
+      return;
+    }
+    setProg(progPct+Math.floor(Math.random()*9+4));
+  },140);
+});
+
+btnProgReset.addEventListener('click',()=>{
+  clearInterval(progTimer);
+  progTimer=0;
+  setProg(0);
+  haptic(4);
+  showToast('Прогресс сброшен');
+});
+
+/* ——— Кнопка с состоянием загрузки ——— */
+const btnSimLoad=document.getElementById('btn-sim-load');
+const btnSimLoadText=document.getElementById('btn-sim-load-text');
+let loadTimer=0;
+btnSimLoad.addEventListener('click',()=>{
+  if(btnSimLoad.getAttribute('aria-busy')==='true')return;
+  btnSimLoad.setAttribute('aria-busy','true');
+  btnSimLoadText.textContent='Загрузка…';
+  haptic(6);
+  showToast('Выполняется запрос…');
+  clearTimeout(loadTimer);
+  loadTimer=setTimeout(()=>{
+    btnSimLoad.setAttribute('aria-busy','false');
+    btnSimLoadText.textContent='Проверить загрузку';
+    haptic(10);
+    showToast('Готово!');
+  },2200);
+});
+
+/* ——— Icon Buttons + Star toggle ——— */
+document.querySelectorAll('[data-icon-toast]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    haptic(5);
+    showToast(btn.dataset.iconToast);
+  });
+});
+const btnStar=document.getElementById('btn-star');
+btnStar.addEventListener('click',()=>{
+  const next=btnStar.getAttribute('aria-pressed')!=='true';
+  btnStar.setAttribute('aria-pressed',String(next));
+  haptic(6);
+  showToast(next?'Добавлено в избранное':'Убрано из избранного');
+});
+
+/* ——— Segmented Buttons ——— */
+const segPill=document.getElementById('seg-pill');
+const segBtns=[...document.querySelectorAll('[data-seg]')];
+const segOut=document.getElementById('seg-out');
+const segLabels=['День · 14 сборок','Неделя · 86 сборок','Месяц · 312 сборок'];
+segBtns.forEach((btn,idx)=>{
+  btn.addEventListener('click',()=>{
+    segBtns.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    segPill.style.transform=`translateX(calc(${idx*100}% + ${idx*4}px))`;
+    segOut.textContent=segLabels[idx];
+    haptic(5);
+  });
+});
+
+/* ——— Snackbar ——— */
+const snackbar=document.getElementById('snackbar');
+const snackAction=document.getElementById('snack-action');
+const btnShowSnack=document.getElementById('btn-show-snack');
+let snackTimer=0;
+function hideSnack(){snackbar.classList.remove('show');clearTimeout(snackTimer)}
+btnShowSnack.addEventListener('click',()=>{
+  snackbar.classList.add('show');
+  haptic(6);
+  clearTimeout(snackTimer);
+  snackTimer=setTimeout(hideSnack,3600);
+});
+snackAction.addEventListener('click',()=>{
+  hideSnack();
+  haptic(8);
+  showToast('Действие отменено');
+});
+
+/* ——— Tooltip (тап / фокус / ховер) ——— */
+document.querySelectorAll('[data-tip-toggle]').forEach(btn=>{
+  const wrap=btn.closest('.tip-wrap');
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const isOpen=wrap.classList.contains('open');
+    document.querySelectorAll('.tip-wrap.open').forEach(w=>w.classList.remove('open'));
+    if(!isOpen)wrap.classList.add('open');
+    haptic(4);
+  });
+});
+document.addEventListener('click',()=>{
+  document.querySelectorAll('.tip-wrap.open').forEach(w=>w.classList.remove('open'));
+});
+
+/* ——— Date Picker (анимация смены числа и месяца) ——— */
+const calMonth=document.getElementById('cal-month');
+const calGrid=document.getElementById('cal-grid');
+const calMyText=document.getElementById('cal-my-text');
+const monthsRu=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const monthsGen=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+let calYear=2026,calM=11,selDay=25,selM=11,selY=2026;
+const rollCalDay=makeRoller(document.getElementById('cal-day-roll'),String(selDay).padStart(2,'0'));
+
+function replayAnim(el,cls){
+  el.classList.remove('slide-next','slide-prev');
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+function updatePickedDate(){
+  rollCalDay(String(selDay).padStart(2,'0'));
+  calMyText.textContent=`${monthsGen[selM]} ${selY}`;
+}
+
+function renderCal(dir=0){
+  calMonth.textContent=`${monthsRu[calM]} ${calYear}`;
+  calGrid.innerHTML='';
+  const first=new Date(calYear,calM,1);
+  const startOffset=(first.getDay()+6)%7;
+  const daysInMonth=new Date(calYear,calM+1,0).getDate();
+  for(let i=0;i<startOffset;i++){
+    const sp=document.createElement('span');
+    sp.className='cal-day empty';
+    calGrid.appendChild(sp);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const btn=document.createElement('button');
+    btn.type='button';
+    const isSel=d===selDay&&calM===selM&&calYear===selY;
+    btn.className='cal-day'+(isSel?' selected':'');
+    btn.textContent=d;
+    btn.addEventListener('click',()=>{
+      const prevBtn=calGrid.querySelector('.cal-day.selected');
+      if(prevBtn)prevBtn.classList.remove('selected');
+      selDay=d;selM=calM;selY=calYear;
+      void btn.offsetWidth;
+      btn.classList.add('selected');
+      updatePickedDate();
+      haptic(5);
+      showToast(`Дата: ${d} ${monthsGen[calM]} ${calYear}`);
+    });
+    calGrid.appendChild(btn);
+  }
+  if(dir>0){replayAnim(calGrid,'slide-next');replayAnim(calMonth,'slide-next')}
+  if(dir<0){replayAnim(calGrid,'slide-prev');replayAnim(calMonth,'slide-prev')}
+}
+document.getElementById('cal-prev').addEventListener('click',()=>{
+  calM--;if(calM<0){calM=11;calYear--}renderCal(-1);haptic(4);
+});
+document.getElementById('cal-next').addEventListener('click',()=>{
+  calM++;if(calM>11){calM=0;calYear++}renderCal(1);haptic(4);
+});
+updatePickedDate();
+renderCal(0);
+
+/* ——— Time Picker (с цифрами-счётами) ——— */
+const pad2=n=>String(n).padStart(2,'0');
+let tpH=14,tpM=30;
+const rollHour=makeRoller(document.getElementById('tp-hour'),pad2(tpH));
+const rollMin=makeRoller(document.getElementById('tp-min'),pad2(tpM));
+document.querySelectorAll('[data-time]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const act=btn.dataset.time;
+    if(act==='h+')tpH=(tpH+1)%24;
+    if(act==='h-')tpH=(tpH+23)%24;
+    if(act==='m+')tpM=(tpM+5)%60;
+    if(act==='m-')tpM=(tpM+55)%60;
+    rollHour(pad2(tpH));
+    rollMin(pad2(tpM));
+    haptic(4);
+  });
+});
+
+/* ——— Search Bar + live filter List Items ——— */
+const searchInput=document.getElementById('search-input');
+const searchClear=document.getElementById('search-clear');
+const listItems=[...document.querySelectorAll('#list-items .list-item')];
+const listEmpty=document.getElementById('list-empty');
+function filterList(){
+  const q=searchInput.value.trim().toLowerCase();
+  searchClear.classList.toggle('show',q.length>0);
+  let shown=0;
+  listItems.forEach(item=>{
+    const hit=!q||item.dataset.search.toLowerCase().includes(q);
+    item.classList.toggle('hidden',!hit);
+    if(hit)shown++;
+  });
+  listEmpty.classList.toggle('show',shown===0);
+}
+searchInput.addEventListener('input',filterList);
+searchClear.addEventListener('click',()=>{searchInput.value='';filterList();searchInput.focus()});
+listItems.forEach(item=>{
+  item.addEventListener('click',()=>{
+    const title=item.querySelector('.list-title').textContent;
+    haptic(5);
+    showToast(`Открыт: ${title}`);
+  });
+});
+
+/* ——— Expansion Panel ——— */
+document.querySelectorAll('.exp-item').forEach(item=>{
+  const head=item.querySelector('.exp-head');
+  head.addEventListener('click',()=>{
+    const open=item.classList.toggle('open');
+    head.setAttribute('aria-expanded',String(open));
+    haptic(5);
+  });
+});
+
+/* ——— FAB ——— */
+const fab=document.getElementById('fab');
+fab.addEventListener('click',()=>{
+  const rot=fab.classList.toggle('rotated');
+  haptic(8);
+  showToast(rot?'Меню создания открыто':'Меню закрыто');
+});
+
+/* ——— Система уведомлений (Notifications) ——— */
+const notifStack=document.getElementById('notif-stack');
+const notifFeed=document.getElementById('notif-feed');
+const notifEmpty=document.getElementById('notif-empty');
+const bellBadge=document.getElementById('bell-badge');
+const rollNotifCount=makeRoller(document.getElementById('notif-count'),'0');
+const rollBell=makeRoller(bellBadge,'0');
+
+const notifHistory=[];
+const notifPresets={
+  info:{
+    title:'Обновление доступно',
+    msg:'Hromi UI Kit v2.5 готов к установке',
+    action:'Открыть',
+    ico:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  },
+  success:{
+    title:'APK успешно подписан',
+    msg:'app-release-signed.apk · схема V2 + V3',
+    action:'Показать',
+    ico:'<polyline points="20 6 9 17 4 12"/>',
+  },
+  warning:{
+    title:'Проверьте ключ',
+    msg:'Срок действия сертификата истекает скоро',
+    action:'Детали',
+    ico:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  },
+  error:{
+    title:'Ошибка сборки',
+    msg:'Не найден keystore по указанному пути',
+    action:'Повторить',
+    ico:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+  }
+};
+
+function updateNotifBadges(){
+  const n=notifHistory.length;
+  rollNotifCount(n);
+  rollBell(n);
+  bellBadge.style.display=n>0?'block':'none';
+  notifEmpty.style.display=n>0?'none':'block';
+}
+updateNotifBadges();
+
+function dismissNotif(el){
+  if(!el||el.classList.contains('leaving'))return;
+  el.classList.add('leaving');
+  clearTimeout(el._timer);
+  setTimeout(()=>el.remove(),210);
+}
+
+function nowTimeStr(){
+  const d=new Date();
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+
+function renderNotifHistory(){
+  notifFeed.querySelectorAll('.notif-hist-item').forEach(n=>n.remove());
+  notifHistory.slice(0,6).forEach(entry=>{
+    const row=document.createElement('div');
+    row.className=`notif-hist-item is-${entry.type}`;
+    row.innerHTML=`<span class="notif-hist-dot"></span><div class="notif-hist-meta"><div class="notif-hist-title">${entry.title}</div><div class="notif-hist-msg">${entry.msg}</div></div><span class="notif-hist-time">${entry.time}</span>`;
+    notifFeed.appendChild(row);
+  });
+}
+
+function pushNotification(type='info',duration=4200){
+  const preset=notifPresets[type]||notifPresets.info;
+  const time=nowTimeStr();
+  notifHistory.unshift({type,title:preset.title,msg:preset.msg,time});
+  updateNotifBadges();
+  renderNotifHistory();
+
+  // ограничиваем одновременный стек до 4 уведомлений
+  const existing=[...notifStack.children].filter(n=>!n.classList.contains('leaving'));
+  if(existing.length>=4)dismissNotif(existing[0]);
+
+  const el=document.createElement('div');
+  el.className=`notif is-${type}`;
+  el.setAttribute('role','status');
+  el.innerHTML=`
+    <div class="notif-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${preset.ico}</svg></div>
+    <div class="notif-body">
+      <div class="notif-top"><span class="notif-title">${preset.title}</span><span class="notif-time">${time}</span></div>
+      <div class="notif-msg">${preset.msg}</div>
+      <button type="button" class="notif-act">${preset.action}</button>
+    </div>
+    <button type="button" class="notif-close" aria-label="Закрыть">×</button>
+    <div class="notif-timer" style="animation-duration:${duration}ms"></div>
+  `;
+
+  el.querySelector('.notif-close').addEventListener('click',()=>{dismissNotif(el);haptic(4)});
+  el.querySelector('.notif-act').addEventListener('click',()=>{
+    dismissNotif(el);
+    haptic(6);
+    showToast(`${preset.action}: ${preset.title}`);
+  });
+
+  // авто-закрытие с паузой при наведении / удержании
+  let remain=duration,start=Date.now();
+  const schedule=ms=>{
+    clearTimeout(el._timer);
+    start=Date.now();
+    el._timer=setTimeout(()=>dismissNotif(el),ms);
+  };
+  schedule(remain);
+  el.addEventListener('pointerenter',()=>{
+    clearTimeout(el._timer);
+    remain=Math.max(400,remain-(Date.now()-start));
+  });
+  el.addEventListener('pointerleave',()=>{
+    if(!el.classList.contains('leaving'))schedule(remain);
+  });
+
+  // свайп влево/вправо для закрытия уведомления пальцем
+  let sx=0,dx=0,swiping=false;
+  el.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    sx=e.clientX;dx=0;swiping=true;
+    el.style.transition='none';
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!swiping)return;
+    dx=e.clientX-sx;
+    if(Math.abs(dx)>4){
+      el.style.transform=`translateX(${dx}px)`;
+      el.style.opacity=String(Math.max(0.2,1-Math.abs(dx)/180));
+    }
+  });
+  const endSwipe=()=>{
+    if(!swiping)return;
+    swiping=false;
+    el.style.transition='';
+    if(Math.abs(dx)>85){
+      el.style.transform=`translateX(${dx>0?260:-260}px)`;
+      el.style.opacity='0';
+      clearTimeout(el._timer);
+      setTimeout(()=>el.remove(),200);
+      haptic(6);
+    }else{
+      el.style.transform='';
+      el.style.opacity='';
+    }
+  };
+  el.addEventListener('pointerup',endSwipe);
+  el.addEventListener('pointercancel',endSwipe);
+
+  notifStack.appendChild(el);
+  haptic(6);
+}
+
+document.querySelectorAll('[data-fire-notif]').forEach(btn=>{
+  btn.addEventListener('click',()=>pushNotification(btn.dataset.fireNotif));
+});
+document.getElementById('btn-clear-notifs').addEventListener('click',()=>{
+  notifHistory.length=0;
+  [...notifStack.children].forEach(dismissNotif);
+  renderNotifHistory();
+  updateNotifBadges();
+  haptic(5);
+  showToast('История очищена');
+});
+document.getElementById('btn-bell').addEventListener('click',()=>{
+  document.getElementById('sec-notifs').scrollIntoView({behavior:'smooth',block:'center'});
+  haptic(5);
+});
+
+/* ——— Проседание у верхнего и нижнего края экрана ——— */
+const sinkEls=[...document.querySelectorAll('main > header, .row, .panel')];
+sinkEls.forEach(el=>el.classList.add('sink-item'));
+let sinkRaf=0;
+
+function applyScrollSink(){
+  sinkRaf=0;
+  if(REDUCED)return;
+  const vh=window.innerHeight||document.documentElement.clientHeight;
+  const edge=Math.min(110,vh*0.16);
+  const reads=sinkEls.map(el=>{
+    const R=el.getBoundingClientRect();
+    return {el,top:R.top,bottom:R.bottom,h:R.height};
+  });
+  for(const item of reads){
+    // насколько элемент «вылез» в нижнюю или верхнюю зону
+    const visBottom=vh-item.top;
+    const visTop=item.bottom;
+    let f=1,dir=0;
+    if(visBottom<edge){
+      f=Math.max(0,Math.min(1,visBottom/edge));
+      dir=1; // проседает вниз у нижнего края
+    }else if(visTop<edge){
+      f=Math.max(0,Math.min(1,visTop/edge));
+      dir=-1; // проседает вверх у верхнего края
+    }
+    if(f>=0.999){
+      if(item.el.dataset.sink!=='0'){
+        item.el.dataset.sink='0';
+        item.el.style.transform='';
+        item.el.style.opacity='';
+      }
+      continue;
+    }
+    // плавный smoothstep
+    const e=f*f*(3-2*f);
+    const scale=0.91+0.09*e;
+    const ty=dir*(1-e)*14;
+    const op=0.4+0.6*e;
+    item.el.dataset.sink='1';
+    item.el.style.transform=`translate3d(0,${ty.toFixed(1)}px,0) scale(${scale.toFixed(3)})`;
+    item.el.style.opacity=op.toFixed(2);
+  }
+}
+
+function scheduleSink(){
+  if(sinkRaf)return;
+  sinkRaf=requestAnimationFrame(applyScrollSink);
+}
+addEventListener('scroll',scheduleSink,{passive:true});
+addEventListener('resize',scheduleSink,{passive:true});
+applyScrollSink();
+
+wake();
+</script>
+</body>
+</html>
