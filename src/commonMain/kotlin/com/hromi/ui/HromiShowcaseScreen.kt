@@ -1100,6 +1100,108 @@ fun HromiShowcaseScreen() {
                     }
                 }
             }
+            if (showSec("nav", isNew = true)) item(key = "sec_29") { // 29. Навигация и каркас (M3)
+                var barIdx by remember { mutableIntStateOf(0) }
+                var drawerOpen by remember { mutableStateOf(false) }
+                val navItems = remember {
+                    listOf(
+                        HromiNavItem("Главная", icon = HromiIcons::star),
+                        HromiNavItem("Поиск", icon = HromiIcons::search),
+                        HromiNavItem("Уведомл.", badgeCount = 3, icon = HromiIcons::bell),
+                    )
+                }
+                HromiSection("Навигация и каркас (M3)") {
+                    HromiPanel {
+                        HromiNavigationDrawer(
+                            isOpen = drawerOpen,
+                            onDismiss = { drawerOpen = false },
+                            drawerWidth = 210.dp,
+                            modifier = Modifier.height(170.dp).clip(RoundedCornerShape(14.dp)),
+                            drawerContent = {
+                                HromiText("Меню", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                HromiDrawerItem("Главная", selected = barIdx == 0, onClick = { barIdx = 0; drawerOpen = false }, icon = HromiIcons::star)
+                                HromiDrawerItem("Поиск", selected = barIdx == 1, onClick = { barIdx = 1; drawerOpen = false }, icon = HromiIcons::search)
+                                HromiDrawerItem("События", selected = barIdx == 2, onClick = { barIdx = 2; drawerOpen = false }, badge = "3", icon = HromiIcons::bell)
+                            },
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(HromiColors.SurfaceDark),
+                                verticalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    HromiText("Экран: ${navItems[barIdx].label}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                    HromiActionButton(text = "Drawer", primary = false, onClick = { drawerOpen = true })
+                                }
+                                HromiNavigationBar(
+                                    items = navItems,
+                                    selectedIndex = barIdx,
+                                    onSelect = { barIdx = it },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (showSec("input", isNew = true)) item(key = "sec_30") { // 30. Формы и ввод (M3)
+                var range by remember { mutableStateOf(20f..75f) }
+                var email by remember { mutableStateOf("") }
+                var pass by remember { mutableStateOf("hromi123") }
+                var triState by remember { mutableStateOf(HromiToggleState.Indeterminate) }
+                var selectVal by remember { mutableStateOf("Maven Central") }
+                HromiSection("Формы и ввод (M3)") {
+                    HromiPanel {
+                        HromiRangeSlider(
+                            values = range,
+                            onValueChange = { range = it },
+                            label = "Диапазон",
+                            unit = "%",
+                        )
+                        HromiDivider()
+                        HromiOutlinedTextField(
+                            value = email,
+                            onValueChange = { email = it },
+                            label = "Email",
+                            placeholder = "user@example.com",
+                            supportingText = if (email.isNotEmpty() && !email.contains("@")) "Нужен символ @" else "Для уведомлений",
+                            isError = email.isNotEmpty() && !email.contains("@"),
+                            maxLength = 32,
+                            clearable = true,
+                        )
+                        HromiOutlinedTextField(
+                            value = pass,
+                            onValueChange = { pass = it },
+                            label = "Пароль",
+                            isPassword = true,
+                        )
+                        HromiDivider()
+                        HromiTriStateCheckboxRow(
+                            label = "Выбрать все компоненты",
+                            subtitle = "Текущее: ${triState.name}",
+                            state = triState,
+                            onClick = {
+                                triState = when (triState) {
+                                    HromiToggleState.Off -> HromiToggleState.Indeterminate
+                                    HromiToggleState.Indeterminate -> HromiToggleState.On
+                                    HromiToggleState.On -> HromiToggleState.Off
+                                }
+                            },
+                        )
+                        HromiDivider()
+                        HromiSelectMenu(
+                            label = "Репозиторий (Popup)",
+                            selected = selectVal,
+                            options = listOf("Maven Central", "GitHub Packages", "Локальный AAR/JAR"),
+                            onSelect = { selectVal = it },
+                        )
+                    }
+                }
+            }
             if (showSec("data", isNew = true)) item(key = "sec_28") { // 28. Палитра и Токены
                 HromiNewSection("Палитра и Токены") {
                     HromiPanel {
