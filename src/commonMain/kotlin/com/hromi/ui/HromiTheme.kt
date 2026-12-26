@@ -59,6 +59,9 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -119,25 +122,156 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+data class HromiColorScheme(
+    val isDark: Boolean,
+    val PageBg: Color,
+    val Surface: Color,
+    val SurfaceDark: Color,
+    val SurfaceMid: Color,
+    val SurfaceLight: Color,
+    val SurfaceWhite: Color,
+    val InkLight: Color,
+    val InkMuted: Color,
+    val InkDark: Color,
+    val InputBg: Color,
+    val Outline: Color,
+)
+
+val HromiDarkColors = HromiColorScheme(
+    isDark = true,
+    PageBg = Color(0xFF191A1C),       // rgb(25, 26, 28) — Android Studio / IntelliJ
+    Surface = Color(0xFF212326),
+    SurfaceDark = Color(0xFF2B2D30),
+    SurfaceMid = Color(0xFF393B40),
+    SurfaceLight = Color(0xFFC7CBD1),
+    SurfaceWhite = Color(0xFFFFFFFF),
+    InkLight = Color(0xFFDFE1E5),
+    InkMuted = Color(0xFF8C919B),
+    InkDark = Color(0xFF141416),
+    InputBg = Color(0xFF141517),
+    Outline = Color.Black,
+)
+
+val HromiLightColors = HromiColorScheme(
+    isDark = false,
+    PageBg = Color(0xFFECEDF0),
+    Surface = Color(0xFFF7F8FA),
+    SurfaceDark = Color(0xFFE1E3E8),
+    SurfaceMid = Color(0xFFCFD3DA),
+    SurfaceLight = Color(0xFF2B2D30),
+    SurfaceWhite = Color(0xFF141416),
+    InkLight = Color(0xFF18191C),
+    InkMuted = Color(0xFF5F6570),
+    InkDark = Color(0xFFFFFFFF),
+    InputBg = Color(0xFFFFFFFF),
+    Outline = Color(0xFF141416),
+)
+
+val LocalHromiColors = compositionLocalOf { HromiDarkColors }
+
+/**
+ * Активная палитра Hromi UI. Поля обёрнуты в Snapshot-state,
+ * поэтому переключение HromiTheme(darkTheme = ...) обновляет
+ * все компоненты на лету (включая drawBehind и non-composable лямбды).
+ */
 object HromiColors {
-    val PageBg = Color(0xFF191A1C)       // rgb(25, 26, 28) — Android Studio / IntelliJ
-    val Surface = Color(0xFF212326)
-    val SurfaceDark = Color(0xFF2B2D30)
-    val SurfaceMid = Color(0xFF393B40)
-    val SurfaceLight = Color(0xFFC7CBD1)
-    val SurfaceWhite = Color(0xFFFFFFFF)
-    val InkLight = Color(0xFFDFE1E5)
-    val InkMuted = Color(0xFF8C919B)
-    val InkDark = Color(0xFF141416)
-    val InputBg = Color(0xFF141517)
-    val Outline = Color.Black
+    var isDark by mutableStateOf(HromiDarkColors.isDark)
+        private set
+    var PageBg by mutableStateOf(HromiDarkColors.PageBg)
+        private set
+    var Surface by mutableStateOf(HromiDarkColors.Surface)
+        private set
+    var SurfaceDark by mutableStateOf(HromiDarkColors.SurfaceDark)
+        private set
+    var SurfaceMid by mutableStateOf(HromiDarkColors.SurfaceMid)
+        private set
+    var SurfaceLight by mutableStateOf(HromiDarkColors.SurfaceLight)
+        private set
+    var SurfaceWhite by mutableStateOf(HromiDarkColors.SurfaceWhite)
+        private set
+    var InkLight by mutableStateOf(HromiDarkColors.InkLight)
+        private set
+    var InkMuted by mutableStateOf(HromiDarkColors.InkMuted)
+        private set
+    var InkDark by mutableStateOf(HromiDarkColors.InkDark)
+        private set
+    var InputBg by mutableStateOf(HromiDarkColors.InputBg)
+        private set
+    var Outline by mutableStateOf(HromiDarkColors.Outline)
+        private set
+
+    fun apply(scheme: HromiColorScheme) {
+        if (isDark == scheme.isDark &&
+            PageBg == scheme.PageBg &&
+            Surface == scheme.Surface &&
+            SurfaceDark == scheme.SurfaceDark &&
+            SurfaceMid == scheme.SurfaceMid &&
+            SurfaceLight == scheme.SurfaceLight &&
+            SurfaceWhite == scheme.SurfaceWhite &&
+            InkLight == scheme.InkLight &&
+            InkMuted == scheme.InkMuted &&
+            InkDark == scheme.InkDark &&
+            InputBg == scheme.InputBg &&
+            Outline == scheme.Outline
+        ) return
+        isDark = scheme.isDark
+        PageBg = scheme.PageBg
+        Surface = scheme.Surface
+        SurfaceDark = scheme.SurfaceDark
+        SurfaceMid = scheme.SurfaceMid
+        SurfaceLight = scheme.SurfaceLight
+        SurfaceWhite = scheme.SurfaceWhite
+        InkLight = scheme.InkLight
+        InkMuted = scheme.InkMuted
+        InkDark = scheme.InkDark
+        InputBg = scheme.InputBg
+        Outline = scheme.Outline
+    }
+}
+
+@Composable
+fun HromiTheme(
+    darkTheme: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    HromiTheme(
+        colors = if (darkTheme) HromiDarkColors else HromiLightColors,
+        content = content,
+    )
+}
+
+@Composable
+fun HromiTheme(
+    colors: HromiColorScheme,
+    content: @Composable () -> Unit,
+) {
+    SideEffect {
+        HromiColors.apply(colors)
+    }
+    CompositionLocalProvider(LocalHromiColors provides colors) {
+        content()
+    }
 }
 
 enum class HromiButtonStyle(val bg: Color, val fg: Color) {
-    Dark(HromiColors.SurfaceDark, HromiColors.InkLight),
-    Mid(HromiColors.SurfaceMid, HromiColors.InkLight),
-    Light(HromiColors.SurfaceLight, HromiColors.InkDark),
-    White(HromiColors.SurfaceWhite, HromiColors.InkDark),
+    Dark(HromiDarkColors.SurfaceDark, HromiDarkColors.InkLight),
+    Mid(HromiDarkColors.SurfaceMid, HromiDarkColors.InkLight),
+    Light(HromiDarkColors.SurfaceLight, HromiDarkColors.InkDark),
+    White(HromiDarkColors.SurfaceWhite, HromiDarkColors.InkDark);
+
+    fun bgColor(): Color = when (this) {
+        Dark -> HromiColors.SurfaceDark
+        Mid -> HromiColors.SurfaceMid
+        Light -> HromiColors.SurfaceLight
+        White -> HromiColors.SurfaceWhite
+    }
+
+    fun fgColor(): Color = when (this) {
+        Dark -> HromiColors.InkLight
+        Mid -> HromiColors.InkLight
+        Light -> HromiColors.InkDark
+        White -> HromiColors.InkDark
+    }
 }
 
 

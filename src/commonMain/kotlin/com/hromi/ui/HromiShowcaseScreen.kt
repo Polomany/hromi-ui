@@ -225,6 +225,9 @@ fun HromiShowcaseScreen() {
     var extFabExpanded by remember { mutableStateOf(true) }
     var modalStatus by remember { mutableStateOf("Нажми кнопку, чтобы открыть окно или шторку") }
 
+    var isDark by remember { mutableStateOf(true) }
+
+    HromiTheme(darkTheme = isDark) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -263,27 +266,47 @@ fun HromiShowcaseScreen() {
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                 )
-                Box(
-                    modifier = Modifier
-                        .hromiHardShadow(shapeRadius = 999.dp, shadowHeight = 2.dp)
-                        .background(HromiColors.SurfaceLight, CircleShape)
-                        .border(1.dp, HromiColors.Outline, CircleShape)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .hromiHardShadow(shapeRadius = 999.dp, shadowHeight = 2.dp)
+                            .background(HromiColors.SurfaceDark, CircleShape)
+                            .border(1.dp, HromiColors.Outline, CircleShape)
+                            .clickable { isDark = !isDark }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
                         HromiText(
-                            text = "UI Kit · ",
-                            color = HromiColors.InkDark,
+                            text = if (isDark) "Dark" else "Light",
+                            color = HromiColors.InkLight,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                         )
-                        HromiRollingNumber(
-                            value = stretchPct,
-                            suffix = "%",
-                            color = HromiColors.InkDark,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .hromiHardShadow(shapeRadius = 999.dp, shadowHeight = 2.dp)
+                            .background(HromiColors.SurfaceLight, CircleShape)
+                            .border(1.dp, HromiColors.Outline, CircleShape)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            HromiText(
+                                text = "UI Kit · ",
+                                color = HromiColors.InkDark,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            HromiRollingNumber(
+                                value = stretchPct,
+                                suffix = "%",
+                                color = HromiColors.InkDark,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
                     }
                 }
             }
@@ -1192,4 +1215,5 @@ fun HromiShowcaseScreen() {
             onDismiss = { showSheet = false },
         )
 }
+    }
 }

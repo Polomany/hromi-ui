@@ -394,7 +394,7 @@ private fun HromiTactileButton(
                 drawPath(path = path, color = HromiColors.Outline)
             }
             // Основная заливка
-            drawPath(path = path, color = spec.style.bg)
+            drawPath(path = path, color = spec.style.bgColor())
             // свечение при нажатии убрано (чистый матовый отклик)
             // Чёткий 1dp чёрный контур
             drawPath(
@@ -406,7 +406,7 @@ private fun HromiTactileButton(
 
         HromiText(
             text = spec.label,
-            color = spec.style.fg,
+            color = spec.style.fgColor(),
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
