@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hromi UI — Compose Multiplatform Design System</title>
+  <meta name="description" content="Minimalist monochrome tactile UI kit for Compose Multiplatform. Zero material3, zero android.* in commonMain." />
+  <style>
+    :root {
+      --bg: #191A1C;
+      --surface: #212326;
+      --surface-dark: #2B2D30;
+      --surface-mid: #393B40;
+      --surface-light: #C7CBD1;
+      --surface-white: #FFFFFF;
+      --ink: #DFE1E5;
+      --ink-muted: #8C919B;
+      --ink-dark: #141416;
+      --input-bg: #141517;
+      --outline: #000000;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #ECEDF0;
+      --surface: #F7F8FA;
+      --surface-dark: #E1E3E8;
+      --surface-mid: #CFD3DA;
+      --surface-light: #2B2D30;
+      --surface-white: #141416;
+      --ink: #18191C;
+      --ink-muted: #5F6570;
+      --ink-dark: #FFFFFF;
+      --input-bg: #FFFFFF;
+      --outline: #141416;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      transition: background 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Hard tactile shadow utility */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 var(--outline);
+      padding: 20px;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--outline);
+      box-shadow: 0 4px 0 var(--outline);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    .btn-primary {
+      background: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .btn-light {
+      background: var(--surface-light);
+      color: var(--ink-dark);
+    }
+
+    .btn-dark {
+      background: var(--surface-dark);
+      color: var(--ink);
+    }
+
+    .btn-mid {
+      background: var(--surface-mid);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 7px 13px;
+      box-shadow: 0 3px 0 var(--outline);
+    }
+
+    .btn-sm:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    /* Top Nav */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-dark);
+      border: 1.5px solid var(--outline);
+      box-shadow: 0 2px 0 var(--outline);
+      color: var(--ink-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 24px 30px;
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 32px;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 12px 4px;
+    }
+
+    /* 3-col Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .feature-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Live Playground */
+    .playground {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .playground { grid-template-columns: 1fr; }
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .demo-row:last-child { margin-bottom: 0; }
+
+    /* Tactile Switch */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--surface-mid);
+      border: 1.5px solid var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
+      position: relative;
+      transition: background 0.18s ease;
+    }
+
+    .switch.on {
+      background: var(--surface-white);
+    }
+
+    .switch-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 1.5px solid var(--outline);
+      position: absolute;
+      top: 2.5px;
+      left: 3px;
+      transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.18s ease;
+    }
+
+    .switch.on .switch-knob {
+      transform: translateX(21px);
+      background: var(--ink-dark);
+    }
+
+    /* Chip */
+    .chip {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-dark);
+      color: var(--ink);
+      border: 1.5px solid var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .chip:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    .chip.selected {
+      background: var(--surface-light);
+      color: var(--ink-dark);
+    }
+
+    /* Animated dots loader */
+    .loader-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-dark);
+      border: 1.5px solid var(--outline);
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      animation: bounce 1s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.15s; }
+    .dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Tabs for Install */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-dark);
+      color: var(--ink-muted);
+      box-shadow: 0 3px 0 var(--outline);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .code-wrap {
+      position: relative;
+      background: var(--input-bg);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    pre {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-dark);
+      color: var(--ink);
+      box-shadow: 0 2px 0 var(--outline);
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+
+    .dl-card {
+      background: var(--surface-dark);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 0 var(--outline);
+    }
+
+    .dl-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Palette tokens */
+    .tokens {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .token {
+      background: var(--surface-dark);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .token:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    .swatch {
+      height: 44px;
+      border-bottom: 1.5px solid var(--outline);
+    }
+
+    .token-info {
+      padding: 8px 10px;
+    }
+
+    .token-name {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .token-hex {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-white);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--outline);
+      box-shadow: 0 4px 0 var(--outline);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(140, 145, 155, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="var(--surface-dark)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="9" y="10" width="7" height="16" rx="3.5" fill="var(--ink)" transform="rotate(-12 12.5 18)"/>
+          <rect x="20" y="10" width="7" height="16" rx="3.5" fill="var(--ink-muted)" transform="rotate(-12 23.5 18)"/>
+        </svg>
+        <span>Hromi UI</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-dark btn-sm" id="themeBtn" type="button">Dark</button>
+        <a class="btn btn-light btn-sm" href="https://github.com/Polomany/hromi-ui" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <div class="card hero" id="top">
+      <div class="hero-top">
+        <span class="pill">v1.1.0 Maven Central</span>
+        <span class="pill">Compose Multiplatform</span>
+        <span class="pill">MIT License</span>
+      </div>
+      <h1>Монохромный тактильный<br/>UI-кит без Material 3</h1>
+      <p class="hero-sub">
+        Библиотека компонентов для Android и Desktop JVM с жёсткими чёрными тенями, пружинной физикой нажатий и чистым <code>commonMain</code> — только <code>compose.runtime</code>, <code>compose.foundation</code> и <code>compose.ui</code>.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#install">Установить</a>
+        <a class="btn btn-light" href="https://github.com/Polomany/hromi-ui/releases/latest" target="_blank" rel="noopener">Скачать AAR / JAR</a>
+        <a class="btn btn-dark" href="#style">Потыкать стиль</a>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-label">Главная суть</div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feature-title">Ноль material3</div>
+          <div class="feature-desc">Никаких тяжёлых обёрток и <code>android.*</code> импортов в <code>commonMain</code>. Лёгкий граф зависимостей и полный контроль над стилем.</div>
+        </div>
+        <div class="card">
+          <div class="feature-title">Живая физика</div>
+          <div class="feature-desc">Жёсткая тень <code>hromiHardShadow</code>, продавливание кнопок на пружинах и скролл-эффект <code>hromiScrollSink</code> без лишних перекомпозиций.</div>
+        </div>
+        <div class="card">
+          <div class="feature-title">Dark + Light</div>
+          <div class="feature-desc">Собран в стиле Android Studio / IntelliJ: тёмный <code>#191A1C</code> по умолчанию и керамическая светлая тема через <code>HromiTheme</code> (с 1.1.5).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="style">
+      <div class="sec-label">Живой стиль</div>
+      <div class="playground">
+        <div class="card">
+          <div class="demo-row">
+            <button class="btn btn-primary" type="button" onclick="toast('Primary pressed!')">Подписать</button>
+            <button class="btn btn-light" type="button" onclick="toast('Light pressed!')">Далее</button>
+            <button class="btn btn-mid" type="button" onclick="toast('Mid pressed!')">Назад</button>
+            <button class="btn btn-dark" type="button" onclick="toast('Dark pressed!')">Отмена</button>
+          </div>
+          <div class="demo-row">
+            <button class="chip selected" type="button" onclick="toggleChip(this)">Android</button>
+            <button class="chip" type="button" onclick="toggleChip(this)">Desktop JVM</button>
+            <button class="chip" type="button" onclick="toggleChip(this)">Kotlin 2.1</button>
+            <button class="chip" type="button" onclick="toggleChip(this)">No Material</button>
+          </div>
+          <div class="demo-row">
+            <label class="switch-wrap" id="demoSwitch">
+              <div class="switch on" id="switchTrack"><div class="switch-knob"></div></div>
+              <span style="font-size:14px;font-weight:700;" id="switchLabel">Виброотклик: ВКЛ</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="feature-title">28 готовых секций</div>
+            <div class="feature-desc">Кнопки, свитч, чекбоксы, слайдеры, одометр-цифры, табы, диалоги, bottom sheet, dropdown, степпер, рейтинг, пагинация, skeleton и лоадеры.</div>
+          </div>
+          <div class="loader-box">
+            <span style="font-family:var(--mono);font-size:12px;color:var(--ink-muted);">HromiLoader</span>
+            <div class="dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-label">Установка</div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-tab="maven">Maven Central</button>
+          <button class="tab-btn" type="button" data-tab="ghp">GitHub Packages</button>
+          <button class="tab-btn" type="button" data-tab="files">AAR / JAR напрямую</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-maven">
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy="code-maven">Копировать</button>
+            <pre id="code-maven">repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("io.github.polomany:hromi-ui:1.1.0")
+}</pre>
+          </div>
+          <p class="note">Стабильный релиз без токенов — Gradle сам выберет <code>.aar</code> для Android или <code>.jar</code> для Desktop JVM.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-ghp">
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy="code-ghp">Копировать</button>
+            <pre id="code-ghp">repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/Polomany/hromi-ui")
+        credentials {
+            username = System.getenv("GITHUB_ACTOR")
+            password = System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
+dependencies {
+    implementation("io.github.polomany:hromi-ui:1.1.5")
+}</pre>
+          </div>
+          <p class="note">Свежие dev-сборки (включая светлую тему в <code>1.1.5</code>) появляются здесь раньше Maven Central.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-files">
+          <p class="feature-desc">Можно забрать готовые бинарники прямо из GitHub Releases и положить в папку <code>libs/</code>:</p>
+          <div class="dl-grid">
+            <div class="dl-card">
+              <div class="feature-title">Стабильный релиз (v1.1.0)</div>
+              <div class="dl-meta">hromi-ui-release.aar · hromi-ui-desktop-1.1.0.jar</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <a class="btn btn-primary btn-sm" href="https://github.com/Polomany/hromi-ui/releases/download/v1.1.0/hromi-ui-release.aar" target="_blank" rel="noopener">Скачать AAR</a>
+                <a class="btn btn-light btn-sm" href="https://github.com/Polomany/hromi-ui/releases/download/v1.1.0/hromi-ui-desktop-1.1.0.jar" target="_blank" rel="noopener">Скачать JAR</a>
+              </div>
+            </div>
+            <div class="dl-card">
+              <div class="feature-title">Все релизы и Pre-release</div>
+              <div class="dl-meta">Включая dev-1.1.5 со светлой темой</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <a class="btn btn-dark btn-sm" href="https://github.com/Polomany/hromi-ui/releases" target="_blank" rel="noopener">Открыть Releases</a>
+                <a class="btn btn-dark btn-sm" href="https://github.com/Polomany/hromi-ui/releases/latest" target="_blank" rel="noopener">Latest</a>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap" style="margin-top:12px;">
+            <button class="copy-btn" type="button" data-copy="code-local">Копировать</button>
+            <pre id="code-local">dependencies {
+    implementation(files("libs/hromi-ui-release.aar")) // Android
+    // implementation(files("libs/hromi-ui-desktop-1.1.0.jar")) // Desktop JVM
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-label">Токены HromiColors (нажми, чтобы скопировать HEX)</div>
+      <div class="tokens" id="tokensGrid"></div>
+    </section>
+
+    <section>
+      <div class="sec-label">Быстрый старт (без HromiShowcaseScreen)</div>
+      <div class="card">
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy="code-start">Копировать</button>
+          <pre id="code-start">import com.hromi.ui.*
+
+@Composable
+fun MyScreen() {
+    var enabled by remember { mutableStateOf(true) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(HromiColors.PageBg)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        HromiSection("Настройки") {
+            HromiPanel {
+                HromiKeyValue("Версия", "1.1.0")
+                HromiDivider()
+                HromiSwitch(checked = enabled, onCheckedChange = { enabled = it })
+            }
+        }
+        HromiActionButton(text = "Сохранить", primary = true, onClick = {})
+    }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Hromi UI · MIT License · Polomany</div>
+      <div class="footer-links">
+        <a href="https://github.com/Polomany/hromi-ui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Polomany/hromi-ui/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://central.sonatype.com/artifact/io.github.polomany/hromi-ui" target="_blank" rel="noopener">Maven Central</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const darkTokens = [
+      ["PageBg", "#191A1C"],
+      ["Surface", "#212326"],
+      ["SurfaceDark", "#2B2D30"],
+      ["SurfaceMid", "#393B40"],
+      ["SurfaceLight", "#C7CBD1"],
+      ["SurfaceWhite", "#FFFFFF"],
+      ["InkLight", "#DFE1E5"],
+      ["InkMuted", "#8C919B"],
+      ["InkDark", "#141416"],
+      ["InputBg", "#141517"],
+      ["Outline", "#000000"],
+    ];
+
+    const lightTokens = [
+      ["PageBg", "#ECEDF0"],
+      ["Surface", "#F7F8FA"],
+      ["SurfaceDark", "#E1E3E8"],
+      ["SurfaceMid", "#CFD3DA"],
+      ["SurfaceLight", "#2B2D30"],
+      ["SurfaceWhite", "#141416"],
+      ["InkLight", "#18191C"],
+      ["InkMuted", "#5F6570"],
+      ["InkDark", "#FFFFFF"],
+      ["InputBg", "#FFFFFF"],
+      ["Outline", "#141416"],
+    ];
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const tokensGrid = document.getElementById("tokensGrid");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast(label || "Скопировано")).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(label || "Скопировано"); } catch (e) { toast(text); }
+      document.body.removeChild(ta);
+    }
+
+    function renderTokens(theme) {
+      const list = theme === "light" ? lightTokens : darkTokens;
+      tokensGrid.innerHTML = "";
+      list.forEach(([name, hex]) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "token";
+        el.innerHTML = `
+          <div class="swatch" style="background:${hex}"></div>
+          <div class="token-info">
+            <div class="token-name">${name}</div>
+            <div class="token-hex">${hex}</div>
+          </div>`;
+        el.addEventListener("click", () => copyText(hex, `${name}: ${hex}`));
+        tokensGrid.appendChild(el);
+      });
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Dark" : "Light";
+      renderTokens(next);
+    });
+
+    function toggleChip(el) {
+      el.classList.toggle("selected");
+    }
+
+    const switchTrack = document.getElementById("switchTrack");
+    const switchLabel = document.getElementById("switchLabel");
+    document.getElementById("demoSwitch").addEventListener("click", () => {
+      const isOn = switchTrack.classList.toggle("on");
+      switchLabel.textContent = isOn ? "Виброотклик: ВКЛ" : "Виброотклик: ВЫКЛ";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = document.getElementById(btn.dataset.copy).textContent;
+        copyText(code, "Код скопирован");
+      });
+    });
+
+    renderTokens("dark");
+  </script>
+</body>
+</html>
