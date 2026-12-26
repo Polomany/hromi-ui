@@ -1,10 +1,10 @@
-[Русский](#ru) · [English](#en)
+[Русский](#hromi-ui-ru) · [English](#hromi-ui-en)
 
 ---
 
 &lt;a id=&quot;ru&quot;&gt;&lt;/a&gt;
 
-# Hromi UI — Полный гайд по библиотеке
+# Hromi UI RU
 
 **Hromi UI** (`io.github.polomany:hromi-ui`) — минималистичный монохромный тактильный UI-кит для **Compose Multiplatform** (Android и Desktop JVM), вдохновлённый тёмным Android Studio / IntelliJ New UI (`#191A1C`).
 
@@ -686,7 +686,7 @@ Box(modifier = Modifier.hromiSemanticsToggle("Тёмная тема", checked = 
 
 &lt;a id=&quot;en&quot;&gt;&lt;/a&gt;
 
-# Hromi UI — Complete Function Reference
+# Hromi UI EN
 
 **Hromi UI** (`io.github.polomany:hromi-ui`) is a minimalist monochrome tactile UI kit for **Compose Multiplatform** (Android & Desktop JVM), inspired by the dark Android Studio / IntelliJ New UI (`#191A1C`).
 
