@@ -141,7 +141,7 @@ enum class HromiButtonStyle(val bg: Color, val fg: Color) {
 }
 
 
-internal fun Modifier.hromiHardShadow(
+fun Modifier.hromiHardShadow(
     shapeRadius: Dp,
     shadowHeight: Dp,
 ): Modifier = drawBehind {
@@ -163,7 +163,7 @@ private class HromiSinkCoords {
 }
 
 @Composable
-internal fun Modifier.hromiScrollSink(
+fun Modifier.hromiScrollSink(
     viewportHeightPx: Float,
     scrollState: ScrollState,
 ): Modifier {
@@ -216,7 +216,7 @@ internal fun Modifier.hromiScrollSink(
 }
 
 @Composable
-internal fun HromiSection(
+fun HromiSection(
     title: String,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -237,7 +237,7 @@ internal fun HromiSection(
 }
 
 @Composable
-internal fun HromiPanel(
+fun HromiPanel(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -254,7 +254,7 @@ internal fun HromiPanel(
 }
 
 @Composable
-internal fun HromiDivider() {
+fun HromiDivider() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -264,7 +264,7 @@ internal fun HromiDivider() {
 }
 
 @Composable
-internal fun HromiKeyValue(k: String, v: String) {
+fun HromiKeyValue(k: String, v: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -278,7 +278,7 @@ internal fun HromiKeyValue(k: String, v: String) {
  * Лёгкая обёртка поверх BasicText (compose.foundation) — без зависимости от Material.
  */
 @Composable
-internal fun HromiText(
+fun HromiText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = HromiColors.InkLight,

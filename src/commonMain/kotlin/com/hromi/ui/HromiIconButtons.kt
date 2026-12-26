@@ -171,7 +171,7 @@ fun HromiBadgeNumber(count: Int, modifier: Modifier = Modifier) {
 }
 
 // Набор чистых контурных иконок на Canvas (работают на Android/Desktop/iOS/Wasm)
-internal object HromiIcons {
+object HromiIcons {
     fun chevronLeft(s: DrawScope, c: Color) = with(s) {
         val p = Path().apply {
             moveTo(size.width * 0.65f, size.height * 0.2f)

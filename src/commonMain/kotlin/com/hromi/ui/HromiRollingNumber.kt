@@ -164,7 +164,7 @@ fun HromiRollingNumber(
 }
 
 @Composable
-internal fun HromiValuePill(value: Int, suffix: String = "%") {
+fun HromiValuePill(value: Int, suffix: String = "%") {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier

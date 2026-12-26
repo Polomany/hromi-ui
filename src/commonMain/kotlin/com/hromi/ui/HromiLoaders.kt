@@ -119,7 +119,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 @Composable
-internal fun HromiLoaderCard(
+fun HromiLoaderCard(
     label: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,

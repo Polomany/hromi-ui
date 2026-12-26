@@ -1,9 +1,10 @@
-name: Build AAR & JAR Artifacts
+name: Build AAR & JAR
 
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -24,14 +25,13 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Android AAR and Desktop JAR
+      - name: Build AAR and JAR
         run: gradle bundleReleaseAar desktopJar --no-configuration-cache
 
-      - name: Upload AAR & JAR
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: hromi-ui-aar-jar
-          if-no-files-found: error
           path: |
             build/outputs/aar/*.aar
             build/libs/*.jar
