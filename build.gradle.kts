@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.polomany"
-version = "1.2.0"
+version = "1.2.3"
 
 kotlin {
     jvm("desktop") {

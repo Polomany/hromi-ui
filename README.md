@@ -1,10 +1,5 @@
 [English](#hromi-ui) · [Русский](#hromi-ui-ru)
 
-Site: [`Hromi`](https://polomany.github.io/hromi-ui/).
-
-Test Design: [`Hromi - UI Kit`](https://polomany.github.io/hromi-ui/Hromi%20%E2%80%94%20UI%20Kit.html).
-
-
 # Hromi UI
 
 Minimalist dark monochrome tactile UI kit for **Compose Multiplatform** — inspired by Android Studio / IntelliJ New UI (`#191A1C`) with hard black shadows, spring physics, and **zero `material3` / `android.*` dependencies** in `commonMain`.

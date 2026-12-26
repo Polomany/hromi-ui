@@ -1202,6 +1202,124 @@ fun HromiShowcaseScreen() {
                     }
                 }
             }
+            if (showSec("feedback", isNew = true)) item(key = "sec_31") { // 31. Жесты и контейнеры (M3)
+                var swipeStatus by remember { mutableStateOf("Свайпни карточку влево или вправо") }
+                var sideOpen by remember { mutableStateOf(false) }
+                val cards = remember { listOf("Hromi UI 1.2.3", "Dark & Light", "Zero Material 3", "Android + Desktop") }
+                HromiSection("Жесты и контейнеры (M3)") {
+                    HromiPanel {
+                        HromiSwipeToDismissBox(
+                            onDismiss = { dir ->
+                                swipeStatus = if (dir == HromiDismissDirection.StartToEnd) "Архивировано" else "Удалено"
+                            },
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(HromiColors.SurfaceDark)
+                                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                HromiText(swipeStatus, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                HromiText("↔", color = HromiColors.InkMuted, fontSize = 16.sp)
+                            }
+                        }
+                        HromiDivider()
+                        HromiCarousel(items = cards, itemWidth = 170.dp) { idx, title ->
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .hromiHardShadow(shapeRadius = 14.dp, shadowHeight = 3.dp)
+                                    .background(HromiColors.SurfaceDark, HromiShapes.medium)
+                                    .border(1.dp, HromiColors.Outline, HromiShapes.medium)
+                                    .padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                HromiStyledText("КАРТОЧКА #${idx + 1}", style = HromiTypography.labelSmall, color = HromiColors.InkMuted)
+                                HromiStyledText(title, style = HromiTypography.titleMedium)
+                            }
+                        }
+                        HromiDivider()
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(150.dp)
+                                .clip(HromiShapes.medium)
+                                .background(HromiColors.SurfaceDark),
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(12.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                HromiText("Боковая панель справа", fontSize = 13.sp)
+                                HromiActionButton(text = "SideSheet", primary = false, onClick = { sideOpen = true })
+                            }
+                            HromiSideSheet(
+                                isOpen = sideOpen,
+                                title = "Инспектор",
+                                onDismiss = { sideOpen = false },
+                                sheetWidth = 210.dp,
+                            ) {
+                                HromiKeyValue("Платформа", "KMP")
+                                HromiKeyValue("Версия", "1.2.3")
+                                HromiActionButton(text = "Закрыть", primary = false, onClick = { sideOpen = false })
+                            }
+                        }
+                    }
+                }
+            }
+            if (showSec("feedback", isNew = true)) item(key = "sec_32") { // 32. Фидбек, прогресс и токены (M3)
+                var prog by remember { mutableIntStateOf(68) }
+                var tipOpen by remember { mutableStateOf(false) }
+                val sbState = rememberHromiSnackbarHostState()
+                HromiSection("Фидбек, прогресс и токены (M3)") {
+                    HromiPanel {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            HromiCircularProgressIndicator(progress = prog / 100f)
+                            HromiIndeterminateCircularProgress()
+                            HromiRichTooltip(
+                                expanded = tipOpen,
+                                title = "HromiRichTooltip",
+                                text = "Подсказка поверх контента через Popup",
+                                actionLabel = "Понятно",
+                                onDismiss = { tipOpen = false },
+                            ) {
+                                HromiActionButton(text = "Tooltip", primary = false, onClick = { tipOpen = !tipOpen })
+                            }
+                        }
+                        HromiSlider(value = prog, valueRange = 0..100, onValueChange = { prog = it })
+                        HromiDivider()
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            HromiActionButton(
+                                text = "Показать Snackbar",
+                                primary = true,
+                                onClick = {
+                                    sbState.show(
+                                        message = "Запись архивирована",
+                                        actionLabel = "Отменить",
+                                        onAction = { prog = 68 },
+                                    )
+                                },
+                            )
+                        }
+                        HromiSnackbarHost(hostState = sbState)
+                        HromiDivider()
+                        HromiStyledText("Display / Headline / Mono", style = HromiTypography.titleLarge)
+                        HromiStyledText("HromiTypography + HromiShapes + a11y semantics", style = HromiTypography.monoCode, color = HromiColors.InkMuted)
+                    }
+                }
+            }
             if (showSec("data", isNew = true)) item(key = "sec_28") { // 28. Палитра и Токены
                 HromiNewSection("Палитра и Токены") {
                     HromiPanel {
